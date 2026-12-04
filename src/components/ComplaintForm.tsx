@@ -94,9 +94,11 @@ export const ComplaintForm: React.FC = () => {
   const runImageAnalysis = async (file: File | undefined, fileName: string) => {
     setAnalyzingPhoto(true);
     try {
+      const existingNotes = [title, description, address].filter((s) => s.trim().length > 0).join(' ');
       const result = await analyzeComplaintImage({
         file,
         fileName,
+        existingNotes,
         wardArea,
       });
       setAiResult(result);
@@ -135,10 +137,10 @@ export const ComplaintForm: React.FC = () => {
     }
   };
 
-  const handleApplyAiSuggestions = () => {
+  const handleApplyAiSuggestions = (overwriteText = false) => {
     if (!aiResult) return;
-    if (!title.trim()) setTitle(aiResult.suggestedTitle);
-    if (!description.trim()) setDescription(aiResult.suggestedDescription);
+    if (overwriteText || !title.trim()) setTitle(aiResult.suggestedTitle);
+    if (overwriteText || !description.trim()) setDescription(aiResult.suggestedDescription);
     setCategory(aiResult.suggestedCategory);
     setSeverity(aiResult.suggestedSeverity);
     setAiResult(null);
@@ -409,12 +411,12 @@ export const ComplaintForm: React.FC = () => {
             {aiResult && (
               <div className="mt-3 rounded-xl border border-line bg-surface p-4 shadow-xs space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
                     <Sparkles className="h-4 w-4 text-primary" />
                     <span>{t.report.aiSuggestionsTitle}</span>
                   </div>
-                  <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-semibold text-primary">
-                    {aiResult.source === 'gemini' ? 'Gemini Vision AI' : 'Local Image Triage'} ·{' '}
+                  <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-[10px] font-semibold text-primary">
+                    {aiResult.source === 'gemini' ? 'Gemini Vision AI' : 'On-Device Visual Triage'} ·{' '}
                     {Math.round(aiResult.confidence * 100)}%
                   </span>
                 </div>
@@ -447,19 +449,32 @@ export const ComplaintForm: React.FC = () => {
                   {aiResult.suggestedDescription}
                 </p>
 
+                <p className="rounded-lg bg-surface-2 px-3 py-2 text-[11px] text-ink-2">
+                  <span className="font-semibold text-ink">Analysis basis:</span> {aiResult.reasoning}
+                </p>
+
                 <div className="flex flex-wrap gap-2 pt-1">
                   <button
                     type="button"
-                    onClick={handleApplyAiSuggestions}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+                    onClick={() => handleApplyAiSuggestions(false)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                   >
                     <Check className="h-3.5 w-3.5" />
                     <span>{t.report.applyAiBtn}</span>
                   </button>
+                  {(title.trim() || description.trim()) && (
+                    <button
+                      type="button"
+                      onClick={() => handleApplyAiSuggestions(true)}
+                      className="rounded-full border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink hover:bg-primary-soft"
+                    >
+                      Replace Title &amp; Description Too
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setAiResult(null)}
-                    className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-ink-2 hover:bg-surface-2"
+                    className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink-2 hover:bg-surface-2"
                   >
                     {t.report.dismissAiBtn}
                   </button>

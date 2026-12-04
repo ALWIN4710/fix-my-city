@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   analyzeImageHeuristic,
+  classifyFromContextAndVisuals,
   getDepartmentForCategory,
   parseCivicTextSuggestions,
 } from './aiService';
@@ -33,6 +34,74 @@ describe('Phase 3 AI Image & Voice Services', () => {
     expect(result.suggestedCategory).toBe('streetlight');
     expect(result.recommendedDepartmentId).toBe('dept-lights');
     expect(result.source).toBe('local_heuristic');
+  });
+
+  it('classifies generic phone photos using visual pixel signals instead of defaulting everything to roads', () => {
+    const nightStreetlight = classifyFromContextAndVisuals({
+      fileName: 'IMG_20261205_2104.jpg',
+      wardArea: 'Gandhipuram',
+      visualStats: {
+        meanBrightness: 38,
+        darkRatio: 0.72,
+        brightSpotRatio: 0.03,
+        waterTintRatio: 0.02,
+        colorfulClutterRatio: 0.04,
+        grayAsphaltRatio: 0.12,
+        bottomEdgeContrast: 6,
+      },
+    });
+    expect(nightStreetlight.suggestedCategory).toBe('streetlight');
+    expect(nightStreetlight.suggestedSeverity).toBe('high');
+
+    const garbagePile = classifyFromContextAndVisuals({
+      fileName: 'IMG_20261205_0915.jpg',
+      wardArea: 'Ukkadam',
+      visualStats: {
+        meanBrightness: 138,
+        darkRatio: 0.1,
+        brightSpotRatio: 0.02,
+        waterTintRatio: 0.04,
+        colorfulClutterRatio: 0.44,
+        grayAsphaltRatio: 0.18,
+        bottomEdgeContrast: 9,
+      },
+    });
+    expect(garbagePile.suggestedCategory).toBe('garbage_waste');
+    expect(garbagePile.recommendedDepartmentId).toBe('dept-waste');
+
+    const waterlogging = classifyFromContextAndVisuals({
+      fileName: 'WhatsApp Image 2026.jpg',
+      wardArea: 'Singanallur',
+      visualStats: {
+        meanBrightness: 120,
+        darkRatio: 0.15,
+        brightSpotRatio: 0.05,
+        waterTintRatio: 0.34,
+        colorfulClutterRatio: 0.08,
+        grayAsphaltRatio: 0.2,
+        bottomEdgeContrast: 7,
+      },
+    });
+    expect(waterlogging.suggestedCategory).toBe('water_drainage');
+  });
+
+  it('fuses existing citizen/voice notes with image analysis', () => {
+    const fused = classifyFromContextAndVisuals({
+      fileName: 'photo_1.jpg',
+      existingNotes: 'Blocked stormwater drain near Ukkadam causing stagnant water',
+      wardArea: 'Ukkadam',
+      visualStats: {
+        meanBrightness: 115,
+        darkRatio: 0.18,
+        brightSpotRatio: 0.01,
+        waterTintRatio: 0.12,
+        colorfulClutterRatio: 0.05,
+        grayAsphaltRatio: 0.35,
+        bottomEdgeContrast: 14,
+      },
+    });
+    expect(fused.suggestedCategory).toBe('water_drainage');
+    expect(fused.recommendedDepartmentId).toBe('dept-water');
   });
 
   it('maps each civic category to a valid department', () => {

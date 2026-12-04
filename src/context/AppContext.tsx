@@ -78,6 +78,7 @@ interface AppContextValue {
     assignedDepartmentId?: string;
     duplicateOfCode?: string;
     afterImageUrl?: string;
+    afterVideoUrl?: string;
   }) => Promise<void>;
   submitFeedback: (complaintId: string, rating: number, feedback: string) => Promise<void>;
   toggleSupport: (complaintId: string) => Promise<void>;
@@ -314,6 +315,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     assignedDepartmentId?: string;
     duplicateOfCode?: string;
     afterImageUrl?: string;
+    afterVideoUrl?: string;
   }) => {
     if (!user) {
       setAuthModalOpen(true);

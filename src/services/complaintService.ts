@@ -192,6 +192,8 @@ export const complaintService = {
         wardArea: row.ward_area as string,
         beforeImageUrl: (row.before_image_url as string | null) ?? undefined,
         afterImageUrl: (row.after_image_url as string | null) ?? undefined,
+        beforeVideoUrl: (row.before_video_url as string | null) ?? undefined,
+        afterVideoUrl: (row.after_video_url as string | null) ?? undefined,
         assignedDepartmentId: (row.assigned_department_id as string | null) ?? undefined,
         supporterIds: voteRows.map((v) => v.user_id),
         citizenRating: (row.citizen_rating as number | null) ?? undefined,
@@ -237,6 +239,7 @@ export const complaintService = {
         address: input.address.trim(),
         ward_area: input.wardArea,
         before_image_url: input.beforeImageUrl ?? null,
+        before_video_url: input.beforeVideoUrl ?? null,
       })
       .select('*')
       .single();
@@ -289,6 +292,7 @@ export const complaintService = {
     assignedDepartmentId?: string;
     duplicateOfCode?: string;
     afterImageUrl?: string;
+    afterVideoUrl?: string;
   }): Promise<Complaint[]> {
     const client = requireSupabase();
     const now = new Date().toISOString();
@@ -302,6 +306,9 @@ export const complaintService = {
     }
     if (params.afterImageUrl) {
       updatePayload.after_image_url = params.afterImageUrl;
+    }
+    if (params.afterVideoUrl) {
+      updatePayload.after_video_url = params.afterVideoUrl;
     }
     if (params.status === 'verified') updatePayload.verified_at = now;
     if (params.status === 'resolved') updatePayload.resolved_at = now;

@@ -81,6 +81,8 @@ export interface Complaint {
   wardArea: string;
   beforeImageUrl?: string;
   afterImageUrl?: string;
+  beforeVideoUrl?: string;
+  afterVideoUrl?: string;
   assignedDepartmentId?: string;
   duplicateOfCode?: string;
   supporterIds: string[];
@@ -115,6 +117,7 @@ export interface CreateComplaintInput {
   address: string;
   wardArea: string;
   beforeImageUrl?: string;
+  beforeVideoUrl?: string;
 }
 
 export type NotificationChannel = 'in_app' | 'email' | 'whatsapp';

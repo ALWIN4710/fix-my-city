@@ -9,6 +9,7 @@ import {
   Play,
   ShieldAlert,
   Ticket,
+  Video,
   XCircle,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -19,7 +20,7 @@ import {
   SEVERITY_BADGE_CLASSES,
   STATUS_BADGE_CLASSES,
 } from '../lib/utils';
-import { uploadEvidenceFile } from '../lib/validation';
+import { uploadEvidenceFile, uploadEvidenceVideo } from '../lib/validation';
 import type { ComplaintCategory, ComplaintStatus } from '../types/domain';
 
 export const AdminDashboard: React.FC = () => {
@@ -37,6 +38,7 @@ export const AdminDashboard: React.FC = () => {
   const [selectedDeptByComplaint, setSelectedDeptByComplaint] = useState<Record<string, string>>({});
   const [notesByComplaint, setNotesByComplaint] = useState<Record<string, string>>({});
   const [afterPhotosByComplaint, setAfterPhotosByComplaint] = useState<Record<string, string>>({});
+  const [afterVideosByComplaint, setAfterVideosByComplaint] = useState<Record<string, string>>({});
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   const isStaff = user?.role === 'admin' || user?.role === 'department';
@@ -79,6 +81,21 @@ export const AdminDashboard: React.FC = () => {
       setAfterPhotosByComplaint((prev) => ({ ...prev, [complaintId]: url }));
     } catch (err) {
       setUploadError(err instanceof Error ? err.message : 'Unable to upload resolution proof.');
+    }
+  };
+
+  const handleAfterVideoUpload = async (
+    complaintId: string,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadError(null);
+    try {
+      const url = await uploadEvidenceVideo(file, 'after-videos');
+      setAfterVideosByComplaint((prev) => ({ ...prev, [complaintId]: url }));
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : 'Unable to upload resolution video.');
     }
   };
 
@@ -211,6 +228,7 @@ export const AdminDashboard: React.FC = () => {
                 '';
               const note = notesByComplaint[complaint.id] ?? '';
               const afterPhoto = afterPhotosByComplaint[complaint.id];
+              const afterVideo = afterVideosByComplaint[complaint.id];
               const duplicates = findNearbyDuplicates(
                 complaints,
                 complaint.latitude,
@@ -402,6 +420,17 @@ export const AdminDashboard: React.FC = () => {
                           />
                         </label>
 
+                        <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2">
+                          <Video className="h-3.5 w-3.5 text-tertiary" />
+                          <span>{afterVideo ? 'After Video Ready' : 'Upload After Video'}</span>
+                          <input
+                            type="file"
+                            accept="video/mp4,video/webm,video/quicktime"
+                            onChange={(e) => void handleAfterVideoUpload(complaint.id, e)}
+                            className="hidden"
+                          />
+                        </label>
+
                         <button
                           type="button"
                           onClick={() =>
@@ -409,6 +438,7 @@ export const AdminDashboard: React.FC = () => {
                               complaintId: complaint.id,
                               status: 'resolved',
                               afterImageUrl: afterPhoto,
+                              afterVideoUrl: afterVideo,
                               note:
                                 note.trim() ||
                                 'Issue resolved and verified with completion proof.',

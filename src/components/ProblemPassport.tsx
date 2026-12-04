@@ -267,6 +267,37 @@ export const ProblemPassport: React.FC = () => {
             </div>
           </div>
         )}
+
+        {(complaint.beforeVideoUrl || complaint.afterVideoUrl) && (
+          <div className="mt-5 grid gap-4 border-t border-line pt-5 md:grid-cols-2">
+            {complaint.beforeVideoUrl && (
+              <div className="rounded-xl border border-line p-3">
+                <p className="mb-2 text-xs font-semibold text-ink">
+                  Citizen Video Evidence (Before)
+                </p>
+                <video
+                  src={complaint.beforeVideoUrl}
+                  controls
+                  preload="metadata"
+                  className="max-h-60 w-full rounded-lg bg-black"
+                />
+              </div>
+            )}
+            {complaint.afterVideoUrl && (
+              <div className="rounded-xl border border-line p-3">
+                <p className="mb-2 text-xs font-semibold text-ink">
+                  Department Resolution Video (After)
+                </p>
+                <video
+                  src={complaint.afterVideoUrl}
+                  controls
+                  preload="metadata"
+                  className="max-h-60 w-full rounded-lg bg-black"
+                />
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Timeline */}

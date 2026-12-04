@@ -8,6 +8,7 @@ import {
   Send,
   Sparkles,
   Trash2,
+  Video,
   Wand2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -16,7 +17,7 @@ import {
   findNearbyDuplicates,
   findNearestCoimbatoreArea,
 } from '../lib/utils';
-import { uploadEvidenceFile } from '../lib/validation';
+import { uploadEvidenceFile, uploadEvidenceVideo } from '../lib/validation';
 import {
   analyzeComplaintImage,
   type AiImageAnalysisResult,
@@ -39,9 +40,12 @@ export const ComplaintForm: React.FC = () => {
   const [longitude, setLongitude] = useState(COIMBATORE_AREAS[0].lng);
   const [address, setAddress] = useState('');
   const [beforeImageUrl, setBeforeImageUrl] = useState<string | undefined>(undefined);
+  const [beforeVideoUrl, setBeforeVideoUrl] = useState<string | undefined>(undefined);
   const [photoFile, setPhotoFile] = useState<File | undefined>(undefined);
   const [photoFileName, setPhotoFileName] = useState<string>('');
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [videoError, setVideoError] = useState<string | null>(null);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
   const [analyzingPhoto, setAnalyzingPhoto] = useState(false);
   const [aiResult, setAiResult] = useState<AiImageAnalysisResult | null>(null);
   const [gpsStatus, setGpsStatus] = useState<string | null>(null);
@@ -116,6 +120,21 @@ export const ComplaintForm: React.FC = () => {
     }
   };
 
+  const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setVideoError(null);
+    setUploadingVideo(true);
+    try {
+      const uploadedUrl = await uploadEvidenceVideo(file, 'before-videos');
+      setBeforeVideoUrl(uploadedUrl);
+    } catch (err) {
+      setVideoError(err instanceof Error ? err.message : 'Unable to upload video.');
+    } finally {
+      setUploadingVideo(false);
+    }
+  };
+
   const handleApplyAiSuggestions = () => {
     if (!aiResult) return;
     if (!title.trim()) setTitle(aiResult.suggestedTitle);
@@ -158,6 +177,7 @@ export const ComplaintForm: React.FC = () => {
         address: address.trim() || `${wardArea}, Coimbatore`,
         wardArea,
         beforeImageUrl,
+        beforeVideoUrl,
       });
     } finally {
       setSubmitting(false);
@@ -293,12 +313,12 @@ export const ComplaintForm: React.FC = () => {
             </div>
           </div>
 
-          {/* Photo Evidence */}
-          <div className="rounded-xl border border-line bg-surface-2/70 p-4">
+          {/* Photo & Video Evidence */}
+          <div className="rounded-xl border border-line bg-surface-2/70 p-4 space-y-3">
             <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
-              {t.report.photoEvidence}
+              {t.report.photoEvidence} &amp; Video
             </label>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2">
                 <Camera className="h-4 w-4 text-primary" />
                 <span>{t.report.captureOrUpload}</span>
@@ -310,6 +330,22 @@ export const ComplaintForm: React.FC = () => {
                   className="hidden"
                 />
               </label>
+
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2">
+                <Video className="h-4 w-4 text-tertiary" />
+                <span>
+                  {uploadingVideo ? 'Uploading video...' : 'Record or Upload Video (max 25 MB)'}
+                </span>
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime"
+                  capture="environment"
+                  disabled={uploadingVideo}
+                  onChange={(e) => void handleVideoUpload(e)}
+                  className="hidden"
+                />
+              </label>
+
               {beforeImageUrl && (
                 <>
                   <button
@@ -336,15 +372,37 @@ export const ComplaintForm: React.FC = () => {
                   </button>
                 </>
               )}
+
+              {beforeVideoUrl && (
+                <button
+                  type="button"
+                  onClick={() => setBeforeVideoUrl(undefined)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-surface px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Remove Video
+                </button>
+              )}
             </div>
             {photoError && (
-              <p className="mt-2 text-xs font-medium text-rose-600">{photoError}</p>
+              <p className="text-xs font-medium text-rose-600">{photoError}</p>
+            )}
+            {videoError && (
+              <p className="text-xs font-medium text-rose-600">{videoError}</p>
             )}
             {beforeImageUrl && (
               <img
                 src={beforeImageUrl}
                 alt="Complaint preview"
-                className="mt-3 max-h-56 w-full rounded-xl border border-line object-cover"
+                className="max-h-56 w-full rounded-xl border border-line object-cover"
+              />
+            )}
+            {beforeVideoUrl && (
+              <video
+                src={beforeVideoUrl}
+                controls
+                preload="metadata"
+                className="max-h-64 w-full rounded-xl border border-line bg-black"
               />
             )}
 

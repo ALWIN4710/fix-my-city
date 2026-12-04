@@ -3,7 +3,12 @@ import type { Complaint } from '../types/domain';
 import { DEFAULT_DEPARTMENTS } from './departments';
 import { computeAreaInsights } from './insights';
 import { buildAreaInsightsCsv, buildComplaintsCsv, escapeCsvCell } from './reporting';
-import { MAX_EVIDENCE_BYTES, validateEvidenceFile } from './validation';
+import {
+  MAX_EVIDENCE_BYTES,
+  MAX_VIDEO_BYTES,
+  validateEvidenceFile,
+  validateEvidenceVideo,
+} from './validation';
 
 const TEST_COMPLAINTS: Complaint[] = [
   {
@@ -42,6 +47,16 @@ describe('Phase 7 Security Validation & Reporting Exports', () => {
       size: MAX_EVIDENCE_BYTES + 1,
     });
     expect(tooLarge.valid).toBe(false);
+  });
+
+  it('validates allowed video types and maximum 25MB size', () => {
+    expect(validateEvidenceVideo({ type: 'video/mp4', size: 1024 * 1024 }).valid).toBe(true);
+    expect(validateEvidenceVideo({ type: 'video/webm', size: 1024 * 500 }).valid).toBe(true);
+
+    expect(validateEvidenceVideo({ type: 'text/plain', size: 100 }).valid).toBe(false);
+    expect(
+      validateEvidenceVideo({ type: 'video/mp4', size: MAX_VIDEO_BYTES + 1 }).valid
+    ).toBe(false);
   });
 
   it('escapes CSV cells and protects against formula injection', () => {

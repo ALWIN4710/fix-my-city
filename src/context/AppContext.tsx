@@ -24,10 +24,21 @@ import type {
 } from '../types/domain';
 
 export type DashboardTab = 'my' | 'city' | 'saved' | 'notifications';
+export type ThemeMode = 'light' | 'dark';
+
+const THEME_STORAGE_KEY = 'fmc_theme_v1';
+
+function getInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  if (saved === 'dark' || saved === 'light') return saved;
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 interface AppContextValue {
   user: UserProfile | null;
   language: Language;
+  theme: ThemeMode;
   t: Translations;
   activeView: AppView;
   dashboardTab: DashboardTab;
@@ -48,6 +59,7 @@ interface AppContextValue {
   openNotifications: () => void;
   openPassport: (complaintCode: string) => void;
   toggleLanguage: () => void;
+  toggleTheme: () => void;
   toggleSound: () => void;
   signIn: (email: string, password: string) => Promise<string | undefined>;
   registerCitizen: (params: {
@@ -81,6 +93,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [language, setLanguage] = useState<Language>(() => complaintService.getLanguage());
+  const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
   const [activeView, setActiveView] = useState<AppView>('home');
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>('my');
   const [selectedPassportCode, setSelectedPassportCode] = useState<string | null>(null);
@@ -171,6 +184,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     void bootstrap();
   }, [bootstrap]);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
+
   // Listen for live incoming notifications and play alert sound
   useEffect(() => {
     if (!supabase || !user) return;
@@ -205,6 +223,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const next: Language = language === 'en' ? 'ta' : 'en';
     setLanguage(next);
     complaintService.setLanguage(next);
+  };
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   const toggleSound = () => {
@@ -361,6 +383,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       value={{
         user,
         language,
+        theme,
         t: TRANSLATIONS[language],
         activeView,
         dashboardTab,
@@ -381,6 +404,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openNotifications,
         openPassport,
         toggleLanguage,
+        toggleTheme,
         toggleSound,
         signIn,
         registerCitizen,

@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 
 export const Footer: React.FC = () => {
-  const { setActiveView, toggleLanguage, language } = useApp();
+  const { setActiveView, toggleLanguage, language, theme, toggleTheme } = useApp();
 
   return (
     <footer className="mt-12 border-t border-line bg-surface-2">
@@ -92,6 +92,13 @@ export const Footer: React.FC = () => {
               className="text-left font-medium text-primary hover:underline"
             >
               {language === 'en' ? 'Switch to தமிழ்' : 'Switch to English'}
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="text-left font-medium text-ink hover:text-primary"
+            >
+              {theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             </button>
           </div>
         </div>

@@ -4,6 +4,8 @@ import {
   Languages,
   LogOut,
   Menu,
+  Moon,
+  Sun,
   UserCheck,
   X,
 } from 'lucide-react';
@@ -14,11 +16,13 @@ export const Navbar: React.FC = () => {
   const {
     user,
     language,
+    theme,
     t,
     activeView,
     setActiveView,
     openNotifications,
     toggleLanguage,
+    toggleTheme,
     notifications,
     setAuthModalOpen,
     signOut,
@@ -59,7 +63,7 @@ export const Navbar: React.FC = () => {
             <img
               src="/logo.png"
               alt={t.appName}
-              className="h-14 w-auto object-contain sm:h-16"
+              className="h-14 w-auto object-contain transition sm:h-16 dark:rounded-2xl dark:bg-white dark:px-2.5 dark:py-0.5"
             />
           </button>
 
@@ -84,6 +88,20 @@ export const Navbar: React.FC = () => {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="rounded-full border border-line bg-surface-2 p-2 text-ink hover:bg-primary-soft"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4 text-warning" />
+              ) : (
+                <Moon className="h-4 w-4 text-ink-2" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={toggleLanguage}

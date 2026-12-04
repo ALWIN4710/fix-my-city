@@ -81,7 +81,7 @@ export const InsightsHub: React.FC = () => {
     <div className="space-y-6">
       <div className="rounded-3xl border border-line bg-inverse p-7 text-on-inverse shadow-sm">
         <h1 className="text-2xl font-bold sm:text-3xl">{t.insights.title}</h1>
-        <p className="mt-1 text-sm text-slate-300">{t.insights.subtitle}</p>
+        <p className="mt-1 text-sm text-ink-2">{t.insights.subtitle}</p>
       </div>
 
       {/* Tabs */}
@@ -132,9 +132,9 @@ export const InsightsHub: React.FC = () => {
       {tab === 'areas' && (
         <div className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-2">
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs lg:col-span-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-bold text-slate-900">{t.insights.areaTrendsTitle}</h2>
+                <h2 className="text-base font-bold text-ink">{t.insights.areaTrendsTitle}</h2>
                 <button
                   type="button"
                   onClick={() =>
@@ -143,7 +143,7 @@ export const InsightsHub: React.FC = () => {
                       buildAreaInsightsCsv(areaInsights)
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2"
                 >
                   <Download className="h-3.5 w-3.5 text-emerald-600" />
                   Export Area CSV
@@ -152,7 +152,7 @@ export const InsightsHub: React.FC = () => {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500">
+                    <tr className="border-b border-line text-ink-2">
                       <th className="pb-2 font-semibold">Ward / Area</th>
                       <th className="pb-2 font-semibold">Issues</th>
                       <th className="pb-2 font-semibold">Resolved</th>
@@ -161,28 +161,28 @@ export const InsightsHub: React.FC = () => {
                       <th className="pb-2 font-semibold">Resolution Rate</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-line">
                     {areaInsights.map((row) => (
                       <tr key={row.wardArea}>
-                        <td className="py-3 font-semibold text-slate-900">
+                        <td className="py-3 font-semibold text-ink">
                           <span className="inline-flex items-center gap-1">
                             <MapPin className="h-3.5 w-3.5 text-rose-500" />
                             {row.wardArea}
                           </span>
                         </td>
-                        <td className="py-3 text-slate-700">{row.total}</td>
+                        <td className="py-3 text-ink">{row.total}</td>
                         <td className="py-3 font-medium text-emerald-700">{row.resolved}</td>
-                        <td className="py-3 text-slate-600">{t.categories[row.topCategory]}</td>
-                        <td className="py-3 text-slate-700">{row.totalSupporters}</td>
+                        <td className="py-3 text-ink-2">{t.categories[row.topCategory]}</td>
+                        <td className="py-3 text-ink">{row.totalSupporters}</td>
                         <td className="py-3">
                           <div className="flex items-center gap-2">
-                            <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-100">
+                            <div className="h-2 w-24 overflow-hidden rounded-full bg-surface-2">
                               <div
                                 className="h-full rounded-full bg-emerald-600"
                                 style={{ width: `${row.resolutionRate}%` }}
                               />
                             </div>
-                            <span className="font-semibold text-slate-800">
+                            <span className="font-semibold text-ink">
                               {row.resolutionRate}%
                             </span>
                           </div>
@@ -194,16 +194,16 @@ export const InsightsHub: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h2 className="text-base font-bold text-slate-900">{t.insights.deptPerfTitle}</h2>
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h2 className="text-base font-bold text-ink">{t.insights.deptPerfTitle}</h2>
               <div className="mt-4 space-y-3">
                 {deptPerformance.map((dept) => (
-                  <div key={dept.departmentId} className="rounded-xl bg-slate-50 p-3 text-xs">
+                  <div key={dept.departmentId} className="rounded-xl bg-surface-2 p-3 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-slate-900">{dept.departmentName}</span>
+                      <span className="font-semibold text-ink">{dept.departmentName}</span>
                       <span className="font-bold text-emerald-700">{dept.resolutionRate}%</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-ink-2">
                       {dept.resolvedCount} resolved out of {dept.assignedCount} assigned
                     </p>
                   </div>
@@ -212,29 +212,29 @@ export const InsightsHub: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="text-base font-bold text-slate-900">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+            <h2 className="text-base font-bold text-ink">
               High-Demand Community Issues (Most Supported Active Reports)
             </h2>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
               {topSupportedUnresolved.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3.5"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-line p-3.5"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-blue-700">
+                      <span className="font-mono text-[11px] font-bold text-primary">
                         {c.complaintCode}
                       </span>
-                      <span className="text-[11px] text-slate-500">{c.wardArea}</span>
+                      <span className="text-[11px] text-ink-2">{c.wardArea}</span>
                     </div>
-                    <p className="mt-1 text-xs font-semibold text-slate-900">{c.title}</p>
+                    <p className="mt-1 text-xs font-semibold text-ink">{c.title}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => openPassport(c.complaintCode)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-primary-soft px-2.5 py-1.5 text-xs font-semibold text-primary hover:bg-blue-100"
                   >
                     <ThumbsUp className="h-3.5 w-3.5" />
                     {c.supporterIds.length}
@@ -249,18 +249,18 @@ export const InsightsHub: React.FC = () => {
       {/* TAB 2: Before & After Proof Gallery */}
       {tab === 'before_after' && (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="text-base font-bold text-slate-900">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+            <h2 className="text-base font-bold text-ink">
               {t.insights.beforeAfterGalleryTitle}
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-ink-2">
               Drag the slider on any resolved complaint to compare citizen evidence before work with
               department proof after completion.
             </p>
           </div>
 
           {resolvedWithProof.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+            <div className="rounded-2xl border border-dashed border-line bg-surface p-10 text-center text-sm text-ink-2">
               No resolved complaints with Before & After photos yet.
             </div>
           ) : (
@@ -268,7 +268,7 @@ export const InsightsHub: React.FC = () => {
               {resolvedWithProof.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4"
+                  className="rounded-2xl border border-line bg-surface p-5 shadow-xs space-y-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -277,14 +277,14 @@ export const InsightsHub: React.FC = () => {
                           <Ticket className="h-3.5 w-3.5" />
                           {item.complaintCode}
                         </span>
-                        <span className="text-xs font-medium text-slate-500">{item.wardArea}</span>
+                        <span className="text-xs font-medium text-ink-2">{item.wardArea}</span>
                       </div>
-                      <h3 className="mt-1.5 text-sm font-bold text-slate-900">{item.title}</h3>
+                      <h3 className="mt-1.5 text-sm font-bold text-ink">{item.title}</h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => openPassport(item.complaintCode)}
-                      className="text-xs font-semibold text-blue-600 hover:underline"
+                      className="text-xs font-semibold text-primary hover:underline"
                     >
                       Passport →
                     </button>
@@ -318,12 +318,12 @@ export const InsightsHub: React.FC = () => {
       {/* TAB 3: Tamil Nadu People's Voice Survey 2026 */}
       {tab === 'survey' && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
             <div className="flex items-center gap-2">
               <MessageSquareHeart className="h-5 w-5 text-emerald-600" />
-              <h2 className="text-lg font-bold text-slate-900">{t.insights.surveyTitle}</h2>
+              <h2 className="text-lg font-bold text-ink">{t.insights.surveyTitle}</h2>
             </div>
-            <p className="mt-1 text-xs text-slate-500">{t.insights.surveySubtitle}</p>
+            <p className="mt-1 text-xs text-ink-2">{t.insights.surveySubtitle}</p>
 
             {surveyMessage && (
               <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
@@ -334,23 +334,23 @@ export const InsightsHub: React.FC = () => {
             <form onSubmit={(e) => void handleSurveySubmit(e)} className="mt-4 space-y-4">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Your Name</label>
+                  <label className="block text-xs font-semibold text-ink">Your Name</label>
                   <input
                     type="text"
                     value={respondentName}
                     onChange={(e) => setRespondentName(e.target.value)}
                     placeholder="Coimbatore Resident"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-xs focus:border-primary focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-ink">
                     {t.report.selectArea}
                   </label>
                   <select
                     value={wardArea}
                     onChange={(e) => setWardArea(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-xs focus:border-primary focus:outline-none"
                   >
                     {COIMBATORE_AREAS.map((area) => (
                       <option key={area.name} value={area.name}>
@@ -363,13 +363,13 @@ export const InsightsHub: React.FC = () => {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-ink">
                     Top Civic Priority in Your Area
                   </label>
                   <select
                     value={topPriority}
                     onChange={(e) => setTopPriority(e.target.value as ComplaintCategory)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-xs focus:border-primary focus:outline-none"
                   >
                     {(Object.keys(t.categories) as ComplaintCategory[]).map((cat) => (
                       <option key={cat} value={cat}>
@@ -380,13 +380,13 @@ export const InsightsHub: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-ink">
                     Preferred Alert Channel
                   </label>
                   <select
                     value={preferredChannel}
                     onChange={(e) => setPreferredChannel(e.target.value as NotificationChannel)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-xs focus:border-primary focus:outline-none"
                   >
                     <option value="whatsapp">WhatsApp</option>
                     <option value="email">Email</option>
@@ -396,7 +396,7 @@ export const InsightsHub: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-ink">
                   Overall Civic Service Satisfaction (1–5)
                 </label>
                 <div className="mt-1 flex items-center gap-1">
@@ -411,7 +411,7 @@ export const InsightsHub: React.FC = () => {
                         className={`h-5 w-5 ${
                           star <= satisfactionRating
                             ? 'fill-amber-400 text-amber-400'
-                            : 'text-slate-300'
+                            : 'text-ink-2'
                         }`}
                       />
                     </button>
@@ -420,7 +420,7 @@ export const InsightsHub: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-ink">
                   Suggestion for Coimbatore 2026 (Optional)
                 </label>
                 <textarea
@@ -428,7 +428,7 @@ export const InsightsHub: React.FC = () => {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share ideas to improve roads, sanitation, drainage, or street safety..."
-                  className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-xs focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-line p-2.5 text-xs focus:border-primary focus:outline-none"
                 />
               </div>
 
@@ -443,36 +443,36 @@ export const InsightsHub: React.FC = () => {
 
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                <p className="text-xs text-slate-500">{t.insights.totalResponses}</p>
-                <p className="mt-1 text-2xl font-bold text-slate-900">
+              <div className="rounded-2xl border border-line bg-surface p-4 shadow-xs">
+                <p className="text-xs text-ink-2">{t.insights.totalResponses}</p>
+                <p className="mt-1 text-2xl font-bold text-ink">
                   {surveyAnalytics.totalResponses}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                <p className="text-xs text-slate-500">{t.insights.avgSatisfaction}</p>
+              <div className="rounded-2xl border border-line bg-surface p-4 shadow-xs">
+                <p className="text-xs text-ink-2">{t.insights.avgSatisfaction}</p>
                 <p className="mt-1 text-2xl font-bold text-amber-600">
                   {surveyAnalytics.averageSatisfaction} / 5 ★
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900">{t.insights.topPrioritiesTitle}</h3>
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="text-sm font-bold text-ink">{t.insights.topPrioritiesTitle}</h3>
               <div className="mt-3 space-y-2.5">
                 {surveyAnalytics.priorityCounts
                   .filter((p) => p.count > 0)
                   .map((item) => (
                     <div key={item.category} className="space-y-1 text-xs">
                       <div className="flex justify-between">
-                        <span className="font-medium text-slate-700">
+                        <span className="font-medium text-ink">
                           {t.categories[item.category]}
                         </span>
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-ink">
                           {item.count} ({item.percentage}%)
                         </span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-2 overflow-hidden rounded-full bg-surface-2">
                         <div
                           className="h-full rounded-full bg-teal-600"
                           style={{ width: `${item.percentage}%` }}
@@ -483,13 +483,13 @@ export const InsightsHub: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900">Recent People's Voice Entries</h3>
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="text-sm font-bold text-ink">Recent People's Voice Entries</h3>
               <div className="mt-3 max-h-60 space-y-2.5 overflow-y-auto pr-1">
                 {surveys.slice(0, 6).map((s) => (
-                  <div key={s.id} className="rounded-xl bg-slate-50 p-3 text-xs">
+                  <div key={s.id} className="rounded-xl bg-surface-2 p-3 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-ink">
                         {s.respondentName} · {s.wardArea}
                       </span>
                       <span className="font-semibold text-amber-600">{s.satisfactionRating} ★</span>
@@ -497,8 +497,8 @@ export const InsightsHub: React.FC = () => {
                     <p className="mt-0.5 text-[11px] font-medium text-teal-700">
                       Priority: {t.categories[s.topPriority]}
                     </p>
-                    {s.comment && <p className="mt-1 text-slate-600">{s.comment}</p>}
-                    <p className="mt-1 text-[10px] text-slate-400">{formatDateTime(s.createdAt)}</p>
+                    {s.comment && <p className="mt-1 text-ink-2">{s.comment}</p>}
+                    <p className="mt-1 text-[10px] text-ink-2">{formatDateTime(s.createdAt)}</p>
                   </div>
                 ))}
               </div>

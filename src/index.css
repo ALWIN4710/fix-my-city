@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #F44C26;
   --color-on-primary: #FFFFFF;
@@ -32,15 +34,57 @@
   --font-display: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  --color-primary: #F66341;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: #3B1E18;
+  --color-on-primary-soft: #F9FAFB;
+  --color-secondary: #4EA1E5;
+  --color-on-secondary: #FFFFFF;
+  --color-tertiary: #14C7AE;
+  --color-on-tertiary: #0F1115;
+  --color-background: #0F1115;
+  --color-on-background: #F3F4F6;
+  --color-surface: #171A21;
+  --color-on-surface: #F3F4F6;
+  --color-surface-2: #202530;
+  --color-on-surface-2: #E5E7EB;
+  --color-ink: #F3F4F6;
+  --color-ink-2: #9CA3AF;
+  --color-line: #2B3240;
+  --color-inverse: #1B202A;
+  --color-on-inverse: #F9FAFB;
+  --color-success: #22B55A;
+  --color-warning: #E59819;
+  --color-danger: #EF4444;
+  color-scheme: dark;
+}
+
 @layer base {
   body {
     font-family: var(--font-sans);
     background-color: var(--color-background);
     color: var(--color-ink);
+    transition: background-color 150ms ease-out, color 150ms ease-out;
   }
 }
 
 .leaflet-container {
   font-family: inherit;
   z-index: 10;
+}
+
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.82) contrast(1.06);
+}
+
+html.dark .leaflet-popup-content-wrapper,
+html.dark .leaflet-popup-tip {
+  background-color: #171A21;
+  color: #F3F4F6;
+  border: 1px solid #2B3240;
 }

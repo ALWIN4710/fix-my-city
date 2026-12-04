@@ -81,7 +81,7 @@ export const ProblemPassport: React.FC = () => {
 
   if (!complaint) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+      <div className="rounded-2xl border border-line bg-surface p-10 text-center text-sm text-ink-2">
         No complaints available yet.
       </div>
     );
@@ -92,23 +92,23 @@ export const ProblemPassport: React.FC = () => {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       {/* Lookup Bar */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <h1 className="text-xl font-bold text-slate-900">{t.passport.title}</h1>
-            <p className="text-xs text-slate-500">
+            <h1 className="text-xl font-bold text-ink">{t.passport.title}</h1>
+            <p className="text-xs text-ink-2">
               Complete lifecycle audit trail from submission to verified resolution.
             </p>
           </div>
           <form onSubmit={handleLookup} className="flex w-full max-w-sm gap-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-ink-2" />
               <input
                 type="text"
                 value={lookupInput}
                 onChange={(e) => setLookupInput(e.target.value)}
                 placeholder={t.passport.searchPlaceholder}
-                className="w-full rounded-xl border border-slate-300 py-2 pl-9 pr-3 font-mono text-xs uppercase focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border border-line py-2 pl-9 pr-3 font-mono text-xs uppercase focus:border-primary focus:outline-none"
               />
             </div>
             <button
@@ -169,8 +169,8 @@ export const ProblemPassport: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="text-2xl font-bold text-slate-900">{complaint.title}</h2>
-            <p className="text-sm text-slate-600">{complaint.description}</p>
+            <h2 className="text-2xl font-bold text-ink">{complaint.title}</h2>
+            <p className="text-sm text-ink-2">{complaint.description}</p>
           </div>
 
           <button
@@ -178,8 +178,8 @@ export const ProblemPassport: React.FC = () => {
             onClick={() => void toggleSupport(complaint.id)}
             className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition ${
               isSupported
-                ? 'border-blue-600 bg-blue-50 text-blue-700'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-primary bg-primary-soft text-primary'
+                : 'border-line bg-surface text-ink hover:bg-surface-2'
             }`}
           >
             <ThumbsUp className="h-4 w-4" />
@@ -189,13 +189,13 @@ export const ProblemPassport: React.FC = () => {
           </button>
         </div>
 
-        <div className="mt-5 grid gap-3 rounded-xl bg-slate-50 p-4 text-xs text-slate-700 sm:grid-cols-3">
+        <div className="mt-5 grid gap-3 rounded-xl bg-surface-2 p-4 text-xs text-ink sm:grid-cols-3">
           <div className="flex items-start gap-2">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
             <div>
-              <p className="font-semibold text-slate-900">{complaint.wardArea}</p>
-              <p className="text-slate-500">{complaint.address}</p>
-              <p className="font-mono text-[11px] text-slate-400">
+              <p className="font-semibold text-ink">{complaint.wardArea}</p>
+              <p className="text-ink-2">{complaint.address}</p>
+              <p className="font-mono text-[11px] text-ink-2">
                 {complaint.latitude.toFixed(4)}, {complaint.longitude.toFixed(4)}
               </p>
             </div>
@@ -204,27 +204,27 @@ export const ProblemPassport: React.FC = () => {
           <div className="flex items-start gap-2">
             <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
             <div>
-              <p className="font-semibold text-slate-900">{t.passport.departmentLabel}</p>
-              <p className="text-slate-600">
+              <p className="font-semibold text-ink">{t.passport.departmentLabel}</p>
+              <p className="text-ink-2">
                 {assignedDepartment ? assignedDepartment.name : 'Pending Admin Assignment'}
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-2">
-            <Users className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+            <Users className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
             <div>
-              <p className="font-semibold text-slate-900">Reported By</p>
-              <p className="text-slate-600">{complaint.citizenName}</p>
-              <p className="text-[11px] text-slate-400">{formatDateTime(complaint.createdAt)}</p>
+              <p className="font-semibold text-ink">Reported By</p>
+              <p className="text-ink-2">{complaint.citizenName}</p>
+              <p className="text-[11px] text-ink-2">{formatDateTime(complaint.createdAt)}</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Before & After Proof */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h3 className="text-base font-bold text-slate-900">{t.passport.beforeAfterTitle}</h3>
+      <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
+        <h3 className="text-base font-bold text-ink">{t.passport.beforeAfterTitle}</h3>
         {complaint.beforeImageUrl && complaint.afterImageUrl ? (
           <div className="mt-4">
             <BeforeAfterSlider
@@ -236,8 +236,8 @@ export const ProblemPassport: React.FC = () => {
           </div>
         ) : (
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 p-3">
-              <p className="mb-2 text-xs font-semibold text-slate-700">{t.passport.beforeLabel}</p>
+            <div className="rounded-xl border border-line p-3">
+              <p className="mb-2 text-xs font-semibold text-ink">{t.passport.beforeLabel}</p>
               {complaint.beforeImageUrl ? (
                 <img
                   src={complaint.beforeImageUrl}
@@ -245,14 +245,14 @@ export const ProblemPassport: React.FC = () => {
                   className="h-52 w-full rounded-lg object-cover"
                 />
               ) : (
-                <div className="flex h-52 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-400">
+                <div className="flex h-52 items-center justify-center rounded-lg bg-surface-2 text-xs text-ink-2">
                   No initial photo uploaded
                 </div>
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-200 p-3">
-              <p className="mb-2 text-xs font-semibold text-slate-700">{t.passport.afterLabel}</p>
+            <div className="rounded-xl border border-line p-3">
+              <p className="mb-2 text-xs font-semibold text-ink">{t.passport.afterLabel}</p>
               {complaint.afterImageUrl ? (
                 <img
                   src={complaint.afterImageUrl}
@@ -260,7 +260,7 @@ export const ProblemPassport: React.FC = () => {
                   className="h-52 w-full rounded-lg object-cover"
                 />
               ) : (
-                <div className="flex h-52 items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 text-center text-xs text-slate-500">
+                <div className="flex h-52 items-center justify-center rounded-lg border border-dashed border-line bg-surface-2 px-4 text-center text-xs text-ink-2">
                   {t.passport.pendingResolution}
                 </div>
               )}
@@ -270,12 +270,12 @@ export const ProblemPassport: React.FC = () => {
       </div>
 
       {/* Timeline */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h3 className="text-base font-bold text-slate-900">{t.passport.timelineTitle}</h3>
-        <ol className="mt-4 space-y-4 border-l-2 border-blue-200 pl-5">
+      <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
+        <h3 className="text-base font-bold text-ink">{t.passport.timelineTitle}</h3>
+        <ol className="mt-4 space-y-4 border-l-2 border-line pl-5">
           {complaint.timeline.map((entry) => (
             <li key={entry.id} className="relative">
-              <span className="absolute -left-[27px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 ring-4 ring-white" />
+              <span className="absolute -left-[27px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary ring-4 ring-white" />
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
@@ -284,16 +284,16 @@ export const ProblemPassport: React.FC = () => {
                 >
                   {t.statuses[entry.status]}
                 </span>
-                <span className="text-xs font-semibold text-slate-900">{entry.actorName}</span>
-                <span className="text-[11px] uppercase tracking-wide text-slate-400">
+                <span className="text-xs font-semibold text-ink">{entry.actorName}</span>
+                <span className="text-[11px] uppercase tracking-wide text-ink-2">
                   ({t.roles[entry.actorRole]})
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                <span className="inline-flex items-center gap-1 text-[11px] text-ink-2">
                   <Clock className="h-3 w-3" />
                   {formatDateTime(entry.createdAt)}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-600">{entry.note}</p>
+              <p className="mt-1 text-xs text-ink-2">{entry.note}</p>
             </li>
           ))}
         </ol>
@@ -302,8 +302,8 @@ export const ProblemPassport: React.FC = () => {
       {/* Feedback & Reopen */}
       {complaint.status === 'resolved' && (
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
               {t.passport.feedbackTitle}
             </h3>
@@ -324,7 +324,7 @@ export const ProblemPassport: React.FC = () => {
                     >
                       <Star
                         className={`h-5 w-5 ${
-                          star <= rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300'
+                          star <= rating ? 'fill-amber-400 text-amber-400' : 'text-ink-2'
                         }`}
                       />
                     </button>
@@ -336,7 +336,7 @@ export const ProblemPassport: React.FC = () => {
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
                   placeholder="Share feedback on work quality..."
-                  className="w-full rounded-lg border border-slate-300 p-2 text-xs focus:border-blue-500 focus:outline-none"
+                  className="w-full rounded-lg border border-line p-2 text-xs focus:border-primary focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -348,8 +348,8 @@ export const ProblemPassport: React.FC = () => {
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
               <RotateCcw className="h-4 w-4 text-rose-600" />
               {t.passport.reopenTitle}
             </h3>
@@ -360,7 +360,7 @@ export const ProblemPassport: React.FC = () => {
                 value={reopenReason}
                 onChange={(e) => setReopenReason(e.target.value)}
                 placeholder="Explain why the issue requires further attention..."
-                className="w-full rounded-lg border border-slate-300 p-2 text-xs focus:border-rose-500 focus:outline-none"
+                className="w-full rounded-lg border border-line p-2 text-xs focus:border-danger focus:outline-none"
               />
               <button
                 type="submit"

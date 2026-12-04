@@ -187,7 +187,7 @@ export const ComplaintForm: React.FC = () => {
                       key={dup.id}
                       type="button"
                       onClick={() => openPassport(dup.complaintCode)}
-                      className="rounded-lg border border-amber-300 bg-white px-2.5 py-1 font-semibold text-amber-900 hover:bg-amber-100"
+                      className="rounded-lg border border-amber-300 bg-surface px-2.5 py-1 font-semibold text-amber-900 hover:bg-amber-100"
                     >
                       {dup.complaintCode}: {dup.title} ({dup.supporterIds.length} supporters)
                     </button>
@@ -204,7 +204,7 @@ export const ComplaintForm: React.FC = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
                 {t.report.issueTitle}
               </label>
               <input
@@ -213,18 +213,18 @@ export const ComplaintForm: React.FC = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Broken stormwater drain cover near Crosscut Road"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
                 {t.report.category}
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ComplaintCategory)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
               >
                 {(Object.keys(t.categories) as ComplaintCategory[]).map((cat) => (
                   <option key={cat} value={cat}>
@@ -235,13 +235,13 @@ export const ComplaintForm: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
                 {t.report.severity}
               </label>
               <select
                 value={severity}
                 onChange={(e) => setSeverity(e.target.value as ComplaintSeverity)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
               >
                 {(Object.keys(t.severities) as ComplaintSeverity[]).map((sev) => (
                   <option key={sev} value={sev}>
@@ -252,7 +252,7 @@ export const ComplaintForm: React.FC = () => {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
                 {t.report.description}
               </label>
               <textarea
@@ -261,12 +261,12 @@ export const ComplaintForm: React.FC = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe the civic issue, exact landmark, and how it impacts residents or commuters..."
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
                 {t.report.contactPhone}
               </label>
               <input
@@ -275,12 +275,12 @@ export const ComplaintForm: React.FC = () => {
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder="+91 98422 00000"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
                 {t.report.contactEmail}
               </label>
               <input
@@ -288,19 +288,19 @@ export const ComplaintForm: React.FC = () => {
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="citizen@example.com"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
               />
             </div>
           </div>
 
           {/* Photo Evidence */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+          <div className="rounded-xl border border-line bg-surface-2/70 p-4">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
               {t.report.photoEvidence}
             </label>
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                <Camera className="h-4 w-4 text-blue-600" />
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2">
+                <Camera className="h-4 w-4 text-primary" />
                 <span>{t.report.captureOrUpload}</span>
                 <input
                   type="file"
@@ -316,7 +316,7 @@ export const ComplaintForm: React.FC = () => {
                     type="button"
                     disabled={analyzingPhoto}
                     onClick={() => void runImageAnalysis(photoFile, photoFileName)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-60"
                   >
                     <Wand2 className="h-3.5 w-3.5" />
                     <span>{analyzingPhoto ? t.report.analyzingPhoto : t.report.analyzePhotoBtn}</span>
@@ -329,7 +329,7 @@ export const ComplaintForm: React.FC = () => {
                       setPhotoFileName('');
                       setAiResult(null);
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-surface px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Remove Photo
@@ -344,48 +344,48 @@ export const ComplaintForm: React.FC = () => {
               <img
                 src={beforeImageUrl}
                 alt="Complaint preview"
-                className="mt-3 max-h-56 w-full rounded-xl border border-slate-200 object-cover"
+                className="mt-3 max-h-56 w-full rounded-xl border border-line object-cover"
               />
             )}
 
             {aiResult && (
-              <div className="mt-3 rounded-xl border border-blue-200 bg-white p-4 shadow-xs space-y-2.5">
+              <div className="mt-3 rounded-xl border border-line bg-surface p-4 shadow-xs space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900">
-                    <Sparkles className="h-4 w-4 text-blue-600" />
+                    <Sparkles className="h-4 w-4 text-primary" />
                     <span>{t.report.aiSuggestionsTitle}</span>
                   </div>
-                  <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700">
+                  <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-semibold text-primary">
                     {aiResult.source === 'gemini' ? 'Gemini Vision AI' : 'Local Image Triage'} ·{' '}
                     {Math.round(aiResult.confidence * 100)}%
                   </span>
                 </div>
 
-                <div className="grid gap-2 text-xs text-slate-700 sm:grid-cols-3">
-                  <div className="rounded-lg bg-slate-50 p-2">
-                    <p className="text-[10px] uppercase text-slate-400">{t.report.category}</p>
-                    <p className="font-semibold text-slate-900">
+                <div className="grid gap-2 text-xs text-ink sm:grid-cols-3">
+                  <div className="rounded-lg bg-surface-2 p-2">
+                    <p className="text-[10px] uppercase text-ink-2">{t.report.category}</p>
+                    <p className="font-semibold text-ink">
                       {t.categories[aiResult.suggestedCategory]}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-slate-50 p-2">
-                    <p className="text-[10px] uppercase text-slate-400">{t.report.severity}</p>
-                    <p className="font-semibold text-slate-900">
+                  <div className="rounded-lg bg-surface-2 p-2">
+                    <p className="text-[10px] uppercase text-ink-2">{t.report.severity}</p>
+                    <p className="font-semibold text-ink">
                       {t.severities[aiResult.suggestedSeverity]}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-slate-50 p-2">
-                    <p className="text-[10px] uppercase text-slate-400">
+                  <div className="rounded-lg bg-surface-2 p-2">
+                    <p className="text-[10px] uppercase text-ink-2">
                       {t.report.recommendedDept}
                     </p>
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-ink">
                       {aiResult.recommendedDepartmentName}
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600">
-                  <span className="font-semibold text-slate-800">{aiResult.suggestedTitle}:</span>{' '}
+                <p className="text-xs text-ink-2">
+                  <span className="font-semibold text-ink">{aiResult.suggestedTitle}:</span>{' '}
                   {aiResult.suggestedDescription}
                 </p>
 
@@ -393,7 +393,7 @@ export const ComplaintForm: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleApplyAiSuggestions}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                   >
                     <Check className="h-3.5 w-3.5" />
                     <span>{t.report.applyAiBtn}</span>
@@ -401,7 +401,7 @@ export const ComplaintForm: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setAiResult(null)}
-                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                    className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-ink-2 hover:bg-surface-2"
                   >
                     {t.report.dismissAiBtn}
                   </button>
@@ -411,33 +411,33 @@ export const ComplaintForm: React.FC = () => {
           </div>
 
           {/* GPS & Location */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div className="rounded-xl border border-line bg-surface-2/70 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-700">
+              <label className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink">
                 <MapPin className="h-4 w-4 text-rose-500" />
                 <span>{t.report.gpsLocation}</span>
               </label>
               <button
                 type="button"
                 onClick={handleDetectGps}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-inverse px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
               >
                 <LocateFixed className="h-3.5 w-3.5" />
                 <span>{t.report.detectGps}</span>
               </button>
             </div>
 
-            {gpsStatus && <p className="text-xs font-medium text-blue-700">{gpsStatus}</p>}
+            {gpsStatus && <p className="text-xs font-medium text-primary">{gpsStatus}</p>}
 
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-medium text-slate-600">
+                <label className="block text-xs font-medium text-ink-2">
                   {t.report.selectArea}
                 </label>
                 <select
                   value={wardArea}
                   onChange={(e) => handleAreaChange(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-primary focus:outline-none"
                 >
                   {COIMBATORE_AREAS.map((area) => (
                     <option key={area.name} value={area.name}>
@@ -447,36 +447,36 @@ export const ComplaintForm: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600">Latitude</label>
+                <label className="block text-xs font-medium text-ink-2">Latitude</label>
                 <input
                   type="number"
                   step="0.000001"
                   value={latitude}
                   onChange={(e) => setLatitude(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-primary focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600">Longitude</label>
+                <label className="block text-xs font-medium text-ink-2">Longitude</label>
                 <input
                   type="number"
                   step="0.000001"
                   value={longitude}
                   onChange={(e) => setLongitude(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-primary focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-600">{t.report.address}</label>
+              <label className="block text-xs font-medium text-ink-2">{t.report.address}</label>
               <input
                 type="text"
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g. Near Flower Market Signal, DB Road, RS Puram"
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-primary focus:outline-none"
               />
             </div>
           </div>

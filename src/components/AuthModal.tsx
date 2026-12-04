@@ -53,7 +53,7 @@ export const AuthModal: React.FC = () => {
           <img
             src="/logo.png"
             alt={t.appName}
-            className="mb-3 h-16 w-auto object-contain sm:h-20"
+            className="mb-3 h-16 w-auto object-contain sm:h-20 dark:rounded-2xl dark:bg-white dark:px-3 dark:py-1"
           />
           <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft text-primary">
             <ShieldCheck className="h-5 w-5" />

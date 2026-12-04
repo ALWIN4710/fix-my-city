@@ -211,14 +211,14 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ wardArea, onApplyV
           <button
             type="button"
             onClick={() => insertSample('en-IN')}
-            className="rounded-md border border-indigo-200 bg-white px-2 py-1 text-[11px] font-medium text-indigo-700 hover:bg-indigo-50"
+            className="rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-medium text-ink hover:bg-primary-soft"
           >
             Sample English Voice
           </button>
           <button
             type="button"
             onClick={() => insertSample('ta-IN')}
-            className="rounded-md border border-indigo-200 bg-white px-2 py-1 text-[11px] font-medium text-indigo-700 hover:bg-indigo-50"
+            className="rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-medium text-ink hover:bg-primary-soft"
           >
             Sample தமிழ் Voice
           </button>
@@ -228,7 +228,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ wardArea, onApplyV
           type="button"
           disabled={!transcript.trim() && !interimText.trim()}
           onClick={handleApply}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-full bg-inverse px-3.5 py-1.5 text-xs font-semibold text-on-inverse hover:opacity-90 disabled:opacity-40"
         >
           <Sparkles className="h-3.5 w-3.5 text-amber-300" />
           <Check className="h-3.5 w-3.5" />

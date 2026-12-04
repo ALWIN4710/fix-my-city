@@ -85,11 +85,11 @@ export const InsightsHub: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-line pb-3">
+      <div className="flex flex-nowrap gap-2 overflow-x-auto border-b border-line pb-3">
         <button
           type="button"
           onClick={() => setTab('areas')}
-          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'areas'
               ? 'border border-primary bg-primary-soft text-ink'
               : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
@@ -101,7 +101,7 @@ export const InsightsHub: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('before_after')}
-          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'before_after'
               ? 'border border-primary bg-primary-soft text-ink'
               : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
@@ -115,7 +115,7 @@ export const InsightsHub: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('survey')}
-          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'survey'
               ? 'border border-primary bg-primary-soft text-ink'
               : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
@@ -132,7 +132,7 @@ export const InsightsHub: React.FC = () => {
       {tab === 'areas' && (
         <div className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-3">
-            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs lg:col-span-2">
+            <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5 shadow-xs lg:col-span-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-bold text-ink">{t.insights.areaTrendsTitle}</h2>
                 <button
@@ -149,7 +149,43 @@ export const InsightsHub: React.FC = () => {
                   Export Area CSV
                 </button>
               </div>
-              <div className="mt-4 overflow-x-auto">
+              <div className="mt-4 space-y-3 md:hidden">
+                {areaInsights.map((row) => (
+                  <div
+                    key={row.wardArea}
+                    className="rounded-xl border border-line bg-surface-2/40 p-3 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 font-semibold text-ink">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+                        {row.wardArea}
+                      </span>
+                      <span className="font-semibold text-ink">{row.resolutionRate}%</span>
+                    </div>
+                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-2">
+                      <div
+                        className="h-full rounded-full bg-emerald-600"
+                        style={{ width: `${row.resolutionRate}%` }}
+                      />
+                    </div>
+                    <div className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-ink-2">
+                      <div>
+                        Issues: <span className="font-semibold text-ink">{row.total}</span>
+                      </div>
+                      <div>
+                        Resolved: <span className="font-semibold text-emerald-700">{row.resolved}</span>
+                      </div>
+                      <div>
+                        Top: <span className="font-semibold text-ink">{t.categories[row.topCategory]}</span>
+                      </div>
+                      <div>
+                        Supporters: <span className="font-semibold text-ink">{row.totalSupporters}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 hidden overflow-x-auto md:block">
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-line text-ink-2">
@@ -318,7 +354,7 @@ export const InsightsHub: React.FC = () => {
       {/* TAB 3: Tamil Nadu People's Voice Survey 2026 */}
       {tab === 'survey' && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
+          <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-xs">
             <div className="flex items-center gap-2">
               <MessageSquareHeart className="h-5 w-5 text-emerald-600" />
               <h2 className="text-lg font-bold text-ink">{t.insights.surveyTitle}</h2>
@@ -340,7 +376,7 @@ export const InsightsHub: React.FC = () => {
                     value={respondentName}
                     onChange={(e) => setRespondentName(e.target.value)}
                     placeholder="Coimbatore Resident"
-                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-xs focus:border-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-base sm:text-xs focus:border-primary focus:outline-none"
                   />
                 </div>
                 <div>
@@ -350,7 +386,7 @@ export const InsightsHub: React.FC = () => {
                   <select
                     value={wardArea}
                     onChange={(e) => setWardArea(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-xs focus:border-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-base sm:text-xs focus:border-primary focus:outline-none"
                   >
                     {COIMBATORE_AREAS.map((area) => (
                       <option key={area.name} value={area.name}>
@@ -369,7 +405,7 @@ export const InsightsHub: React.FC = () => {
                   <select
                     value={topPriority}
                     onChange={(e) => setTopPriority(e.target.value as ComplaintCategory)}
-                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-xs focus:border-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-base sm:text-xs focus:border-primary focus:outline-none"
                   >
                     {(Object.keys(t.categories) as ComplaintCategory[]).map((cat) => (
                       <option key={cat} value={cat}>
@@ -386,7 +422,7 @@ export const InsightsHub: React.FC = () => {
                   <select
                     value={preferredChannel}
                     onChange={(e) => setPreferredChannel(e.target.value as NotificationChannel)}
-                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-xs focus:border-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-base sm:text-xs focus:border-primary focus:outline-none"
                   >
                     <option value="whatsapp">WhatsApp</option>
                     <option value="email">Email</option>
@@ -428,7 +464,7 @@ export const InsightsHub: React.FC = () => {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share ideas to improve roads, sanitation, drainage, or street safety..."
-                  className="mt-1 w-full rounded-lg border border-line p-2.5 text-xs focus:border-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-line p-2.5 text-base sm:text-xs focus:border-primary focus:outline-none"
                 />
               </div>
 

@@ -192,13 +192,13 @@ export const AdminDashboard: React.FC = () => {
       </div>
 
       {/* Queue */}
-      <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
+      <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base font-bold text-ink">{t.admin.departmentQueueTitle}</h2>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as ComplaintStatus | 'all')}
-            className="rounded-xl border border-line px-3 py-2 text-xs font-medium focus:border-primary focus:outline-none"
+            className="w-full sm:w-auto rounded-xl border border-line px-3 py-2 text-base sm:text-xs font-medium focus:border-primary focus:outline-none"
           >
             <option value="all">All Statuses</option>
             {(Object.keys(t.statuses) as ComplaintStatus[]).map((st) => (
@@ -294,11 +294,11 @@ export const AdminDashboard: React.FC = () => {
                         setNotesByComplaint((prev) => ({ ...prev, [complaint.id]: e.target.value }))
                       }
                       placeholder="Add official verification or field progress note..."
-                      className="rounded-lg border border-line bg-surface px-3 py-2 text-xs focus:border-primary focus:outline-none"
+                      className="rounded-lg border border-line bg-surface px-3 py-2 text-base sm:text-xs focus:border-primary focus:outline-none"
                     />
 
                     {user.role === 'admin' && (
-                      <div className="flex gap-2">
+                      <div className="flex flex-col gap-2 sm:flex-row">
                         <select
                           value={selectedDept}
                           onChange={(e) =>
@@ -307,7 +307,7 @@ export const AdminDashboard: React.FC = () => {
                               [complaint.id]: e.target.value,
                             }))
                           }
-                          className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-xs focus:border-primary focus:outline-none"
+                          className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-base sm:text-xs focus:border-primary focus:outline-none"
                         >
                           {departments.map((d) => (
                             <option key={d.id} value={d.id}>
@@ -329,7 +329,7 @@ export const AdminDashboard: React.FC = () => {
                                 }.`,
                             })
                           }
-                          className="rounded-lg bg-violet-600 px-3 py-2 text-xs font-semibold text-white hover:bg-violet-700"
+                          className="shrink-0 rounded-lg bg-violet-600 px-3 py-2 text-xs font-semibold text-white hover:bg-violet-700"
                         >
                           {t.admin.assignBtn}
                         </button>

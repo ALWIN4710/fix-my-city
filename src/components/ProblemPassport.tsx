@@ -92,7 +92,7 @@ export const ProblemPassport: React.FC = () => {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       {/* Lookup Bar */}
-      <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+      <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5 shadow-xs">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
             <h1 className="text-xl font-bold text-ink">{t.passport.title}</h1>
@@ -108,12 +108,12 @@ export const ProblemPassport: React.FC = () => {
                 value={lookupInput}
                 onChange={(e) => setLookupInput(e.target.value)}
                 placeholder={t.passport.searchPlaceholder}
-                className="w-full rounded-xl border border-line py-2 pl-9 pr-3 font-mono text-xs uppercase focus:border-primary focus:outline-none"
+                className="w-full rounded-xl border border-line py-2 pl-9 pr-3 font-mono text-base sm:text-xs uppercase focus:border-primary focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="rounded-full bg-primary px-4 py-2 text-xs font-semibold text-on-primary hover:opacity-90"
+              className="shrink-0 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-on-primary hover:opacity-90"
             >
               {t.passport.lookupBtn}
             </button>
@@ -145,7 +145,7 @@ export const ProblemPassport: React.FC = () => {
       </div>
 
       {/* Passport Overview Card */}
-      <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
+      <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -367,7 +367,7 @@ export const ProblemPassport: React.FC = () => {
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
                   placeholder="Share feedback on work quality..."
-                  className="w-full rounded-lg border border-line p-2 text-xs focus:border-primary focus:outline-none"
+                  className="w-full rounded-lg border border-line p-2 text-base sm:text-xs focus:border-primary focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -379,7 +379,7 @@ export const ProblemPassport: React.FC = () => {
             )}
           </div>
 
-          <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+          <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5 shadow-xs">
             <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
               <RotateCcw className="h-4 w-4 text-rose-600" />
               {t.passport.reopenTitle}
@@ -391,7 +391,7 @@ export const ProblemPassport: React.FC = () => {
                 value={reopenReason}
                 onChange={(e) => setReopenReason(e.target.value)}
                 placeholder="Explain why the issue requires further attention..."
-                className="w-full rounded-lg border border-line p-2 text-xs focus:border-danger focus:outline-none"
+                className="w-full rounded-lg border border-line p-2 text-base sm:text-xs focus:border-danger focus:outline-none"
               />
               <button
                 type="submit"

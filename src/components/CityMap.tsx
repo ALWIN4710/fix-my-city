@@ -143,16 +143,16 @@ export const CityMap: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.map.searchPlaceholder}
-              className="w-full rounded-full border border-line bg-surface-2 py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
+              className="w-full rounded-full border border-line bg-surface-2 py-2.5 pl-10 pr-4 text-base text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none sm:py-2 sm:text-sm"
             />
           </div>
 
           <div className="relative">
-            <Filter className="pointer-events-none absolute left-3.5 top-2.5 h-4 w-4 text-ink-2" />
+            <Filter className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-ink-2 sm:top-2.5" />
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as ComplaintCategory | 'all')}
-              className="w-full rounded-full border border-line bg-surface-2 py-2 pl-9 pr-3 text-sm text-ink focus:border-primary focus:bg-surface focus:outline-none"
+              className="w-full rounded-full border border-line bg-surface-2 py-2.5 pl-9 pr-3 text-base text-ink focus:border-primary focus:bg-surface focus:outline-none sm:py-2 sm:text-sm"
             >
               <option value="all">{t.map.allCategories}</option>
               {(Object.keys(t.categories) as ComplaintCategory[]).map((cat) => (
@@ -166,7 +166,7 @@ export const CityMap: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as ComplaintStatus | 'all')}
-            className="w-full rounded-full border border-line bg-surface-2 px-3.5 py-2 text-sm text-ink focus:border-primary focus:bg-surface focus:outline-none"
+            className="w-full rounded-full border border-line bg-surface-2 px-3.5 py-2.5 text-base text-ink focus:border-primary focus:bg-surface focus:outline-none sm:py-2 sm:text-sm"
           >
             <option value="all">{t.map.allStatuses}</option>
             {(Object.keys(t.statuses) as ComplaintStatus[])
@@ -211,10 +211,10 @@ export const CityMap: React.FC = () => {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-xs lg:col-span-2">
-          <div ref={mapContainerRef} className="h-[480px] w-full" />
+          <div ref={mapContainerRef} className="h-[320px] w-full sm:h-[420px] lg:h-[480px]" />
         </div>
 
-        <div className="flex max-h-[480px] flex-col rounded-2xl border border-line bg-surface p-4 shadow-xs">
+        <div className="flex max-h-[400px] flex-col rounded-2xl border border-line bg-surface p-4 shadow-xs lg:max-h-[480px]">
           <h2 className="text-sm font-bold text-ink">Coimbatore Civic Feed</h2>
           <div className="mt-3 flex-1 space-y-2.5 overflow-y-auto pr-1">
             {visibleComplaints.length === 0 ? (

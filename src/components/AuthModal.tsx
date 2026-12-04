@@ -39,8 +39,8 @@ export const AuthModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-inverse/55 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg rounded-3xl border border-line bg-surface p-7 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-inverse/55 p-3 backdrop-blur-sm sm:p-4">
+      <div className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-2xl sm:rounded-3xl sm:p-7">
         <button
           type="button"
           onClick={() => setAuthModalOpen(false)}
@@ -103,7 +103,7 @@ export const AuthModal: React.FC = () => {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
                   placeholder="e.g. Karthik Subramanian"
                 />
               </div>
@@ -115,7 +115,7 @@ export const AuthModal: React.FC = () => {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
                     placeholder="+91 98422 00000"
                   />
                 </div>
@@ -124,7 +124,7 @@ export const AuthModal: React.FC = () => {
                   <select
                     value={wardArea}
                     onChange={(e) => setWardArea(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink focus:border-primary focus:bg-surface focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-primary focus:bg-surface focus:outline-none"
                   >
                     {COIMBATORE_AREAS.map((area) => (
                       <option key={area.name} value={area.name}>
@@ -146,7 +146,7 @@ export const AuthModal: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-line bg-surface-2 py-2.5 pl-10 pr-3.5 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
+                className="w-full rounded-xl border border-line bg-surface-2 py-2.5 pl-10 pr-3.5 text-base sm:text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
                 placeholder="karthik.rs@coimbatore.in"
               />
             </div>
@@ -162,7 +162,7 @@ export const AuthModal: React.FC = () => {
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-line bg-surface-2 py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
+                className="w-full rounded-xl border border-line bg-surface-2 py-2.5 pl-10 pr-10 text-base sm:text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
                 placeholder="Enter your password"
               />
               <button

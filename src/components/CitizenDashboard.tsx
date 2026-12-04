@@ -97,11 +97,11 @@ export const CitizenDashboard: React.FC = () => {
       </div>
 
       {/* Sub-tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-line pb-3">
+      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto border-b border-line pb-3">
         <button
           type="button"
           onClick={() => setDashboardTab('my')}
-          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+          className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'my'
               ? 'border border-primary bg-primary-soft text-ink'
               : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
@@ -112,7 +112,7 @@ export const CitizenDashboard: React.FC = () => {
         <button
           type="button"
           onClick={() => setDashboardTab('city')}
-          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+          className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'city'
               ? 'border border-primary bg-primary-soft text-ink'
               : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
@@ -123,7 +123,7 @@ export const CitizenDashboard: React.FC = () => {
         <button
           type="button"
           onClick={() => setDashboardTab('saved')}
-          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+          className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'saved'
               ? 'border border-primary bg-primary-soft text-ink'
               : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
@@ -137,7 +137,7 @@ export const CitizenDashboard: React.FC = () => {
             setDashboardTab('notifications');
             void refreshNotifications();
           }}
-          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'notifications'
               ? 'border border-primary bg-primary-soft text-ink'
               : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'

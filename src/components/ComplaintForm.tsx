@@ -188,7 +188,7 @@ export const ComplaintForm: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div className="rounded-3xl border border-line bg-surface p-6 shadow-xs sm:p-8">
+      <div className="rounded-2xl sm:rounded-3xl border border-line bg-surface p-4 shadow-xs sm:p-8">
         <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t.report.title}</h1>
         <p className="mt-1 text-sm text-ink-2">{t.report.subtitle}</p>
 
@@ -235,7 +235,7 @@ export const ComplaintForm: React.FC = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Broken stormwater drain cover near Crosscut Road"
-                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-base sm:text-sm focus:border-primary focus:outline-none"
               />
             </div>
 
@@ -246,7 +246,7 @@ export const ComplaintForm: React.FC = () => {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ComplaintCategory)}
-                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-base sm:text-sm focus:border-primary focus:outline-none"
               >
                 {(Object.keys(t.categories) as ComplaintCategory[]).map((cat) => (
                   <option key={cat} value={cat}>
@@ -263,7 +263,7 @@ export const ComplaintForm: React.FC = () => {
               <select
                 value={severity}
                 onChange={(e) => setSeverity(e.target.value as ComplaintSeverity)}
-                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-base sm:text-sm focus:border-primary focus:outline-none"
               >
                 {(Object.keys(t.severities) as ComplaintSeverity[]).map((sev) => (
                   <option key={sev} value={sev}>
@@ -283,7 +283,7 @@ export const ComplaintForm: React.FC = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe the civic issue, exact landmark, and how it impacts residents or commuters..."
-                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-base sm:text-sm focus:border-primary focus:outline-none"
               />
             </div>
 
@@ -297,7 +297,7 @@ export const ComplaintForm: React.FC = () => {
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder="+91 98422 00000"
-                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-base sm:text-sm focus:border-primary focus:outline-none"
               />
             </div>
 
@@ -310,7 +310,7 @@ export const ComplaintForm: React.FC = () => {
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="citizen@example.com"
-                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line px-3.5 py-2.5 text-base sm:text-sm focus:border-primary focus:outline-none"
               />
             </div>
           </div>
@@ -510,7 +510,7 @@ export const ComplaintForm: React.FC = () => {
                 <select
                   value={wardArea}
                   onChange={(e) => handleAreaChange(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base sm:text-sm focus:border-primary focus:outline-none"
                 >
                   {COIMBATORE_AREAS.map((area) => (
                     <option key={area.name} value={area.name}>
@@ -526,7 +526,7 @@ export const ComplaintForm: React.FC = () => {
                   step="0.000001"
                   value={latitude}
                   onChange={(e) => setLatitude(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base sm:text-sm focus:border-primary focus:outline-none"
                 />
               </div>
               <div>
@@ -536,7 +536,7 @@ export const ComplaintForm: React.FC = () => {
                   step="0.000001"
                   value={longitude}
                   onChange={(e) => setLongitude(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base sm:text-sm focus:border-primary focus:outline-none"
                 />
               </div>
             </div>
@@ -549,7 +549,7 @@ export const ComplaintForm: React.FC = () => {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g. Near Flower Market Signal, DB Road, RS Puram"
-                className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-primary focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base sm:text-sm focus:border-primary focus:outline-none"
               />
             </div>
           </div>

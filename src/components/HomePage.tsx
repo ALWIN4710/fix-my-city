@@ -60,7 +60,7 @@ export const HomePage: React.FC = () => {
     <div className="flex flex-col gap-12 pb-6">
       {/* 1. Hero */}
       <section>
-        <div className="relative flex min-h-[480px] items-center overflow-hidden rounded-3xl border border-line bg-inverse text-on-inverse shadow-sm">
+        <div className="relative flex min-h-[380px] items-center overflow-hidden rounded-2xl border border-line bg-inverse text-on-inverse shadow-sm sm:min-h-[480px] sm:rounded-3xl">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(244,76,38,0.28),transparent_48%),radial-gradient(circle_at_bottom_left,rgba(0,174,150,0.24),transparent_52%)]"
@@ -77,27 +77,27 @@ export const HomePage: React.FC = () => {
             />
           </svg>
 
-          <div className="relative z-10 flex max-w-2xl flex-col gap-5 p-8 sm:p-12">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-ink shadow-xs">
-              <Globe className="h-4 w-4 text-tertiary" />
-              <span className="text-xs font-semibold">
+          <div className="relative z-10 flex max-w-2xl flex-col gap-4 p-5 sm:gap-5 sm:p-10 lg:p-12">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-ink shadow-xs sm:px-4">
+              <Globe className="h-4 w-4 shrink-0 text-tertiary" />
+              <span className="text-[11px] font-semibold sm:text-xs">
                 Your City. Your Voice. Your Responsibility.
               </span>
             </div>
 
-            <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-5xl sm:leading-[1.12]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-balance sm:text-5xl sm:leading-[1.12]">
               Let&apos;s Make Our City Better. Together.
             </h1>
-            <p className="max-w-xl text-base text-slate-200 sm:text-lg">
+            <p className="max-w-xl text-sm text-slate-200 sm:text-lg">
               See a problem in your neighbourhood? Report it, track its progress, and help build a
               cleaner, safer, smarter Coimbatore.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <button
                 type="button"
                 onClick={() => (user ? setActiveView('report') : setAuthModalOpen(true))}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-sm transition hover:opacity-90"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-sm transition hover:opacity-90 sm:w-auto"
               >
                 <MapPin className="h-4 w-4" />
                 <span>Report an Issue</span>
@@ -105,14 +105,14 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveView('map')}
-                className="inline-flex items-center gap-2 rounded-full bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:bg-surface-2"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:bg-surface-2 sm:w-auto"
               >
                 <Target className="h-4 w-4 text-primary" />
                 <span>Explore City Map</span>
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold text-slate-200">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs font-semibold text-slate-200 sm:gap-5 sm:pt-2">
               <span className="inline-flex items-center gap-1.5">
                 <Camera className="h-4 w-4 text-tertiary" />
                 Report Civic Issues

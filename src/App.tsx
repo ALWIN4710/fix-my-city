@@ -10,6 +10,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { HowItWorksPage } from './components/HowItWorksPage';
 import { InsightsHub } from './components/InsightsHub';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar } from './components/Navbar';
 import { ProblemPassport } from './components/ProblemPassport';
 import { AppProvider, useApp } from './context/AppContext';
@@ -54,9 +55,9 @@ const MainShell: React.FC = () => {
     isSupabaseConfigured && (activeView === 'map' || activeView === 'dashboard');
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-ink">
+    <div className="flex min-h-screen flex-col bg-background pb-20 text-ink md:pb-0">
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-4 sm:px-6 sm:py-6">
         {errorBanner && (
           <div className="mb-4 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-xs font-medium text-danger">
             Supabase Error: {errorBanner}
@@ -84,7 +85,7 @@ const MainShell: React.FC = () => {
       </main>
 
       {showFloatingReport && (
-        <div className="fixed bottom-6 right-6 z-30">
+        <div className="fixed bottom-6 right-6 z-30 hidden md:block">
           <button
             type="button"
             onClick={() => (user ? setActiveView('report') : setAuthModalOpen(true))}
@@ -97,6 +98,7 @@ const MainShell: React.FC = () => {
       )}
 
       <Footer />
+      <MobileBottomNav />
       <AuthModal />
     </div>
   );

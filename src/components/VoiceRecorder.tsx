@@ -152,11 +152,11 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ wardArea, onApplyV
   };
 
   return (
-    <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-3">
+    <div className="rounded-2xl border border-line bg-surface-2 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Volume2 className="h-4 w-4 text-indigo-600" />
-          <span className="text-xs font-semibold uppercase tracking-wide text-indigo-950">
+          <Volume2 className="h-4 w-4 text-primary" />
+          <span className="text-xs font-semibold uppercase tracking-wide text-ink">
             {t.report.voiceTitle}
           </span>
         </div>
@@ -166,7 +166,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ wardArea, onApplyV
             value={voiceLang}
             disabled={isRecording}
             onChange={(e) => setVoiceLang(e.target.value as 'en-IN' | 'ta-IN')}
-            className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 focus:outline-none"
+            className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink focus:outline-none"
           >
             <option value="en-IN">English (India)</option>
             <option value="ta-IN">தமிழ் (Tamil)</option>
@@ -175,10 +175,10 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ wardArea, onApplyV
           <button
             type="button"
             onClick={isRecording ? stopRecording : startRecording}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-on-primary transition ${
               isRecording
-                ? 'bg-rose-600 hover:bg-rose-700 animate-pulse'
-                : 'bg-indigo-600 hover:bg-indigo-700'
+                ? 'bg-danger animate-pulse'
+                : 'bg-primary hover:opacity-90'
             }`}
           >
             {isRecording ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
@@ -188,10 +188,10 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ wardArea, onApplyV
       </div>
 
       {!isSpeechSupported && (
-        <p className="text-[11px] text-amber-800">{t.report.voiceUnsupported}</p>
+        <p className="text-[11px] text-warning">{t.report.voiceUnsupported}</p>
       )}
 
-      {statusMessage && <p className="text-xs font-medium text-indigo-700">{statusMessage}</p>}
+      {statusMessage && <p className="text-xs font-medium text-primary">{statusMessage}</p>}
 
       <div>
         <textarea
@@ -202,7 +202,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({ wardArea, onApplyV
             setTranscript(e.target.value);
           }}
           placeholder={t.report.voicePlaceholder}
-          className="w-full rounded-lg border border-indigo-200 bg-white p-2.5 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-line bg-surface p-2.5 text-xs text-ink focus:border-primary focus:outline-none"
         />
       </div>
 

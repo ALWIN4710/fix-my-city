@@ -21,7 +21,16 @@ export type ComplaintStatus =
   | 'duplicate'
   | 'reopened';
 
-export type AppView = 'dashboard' | 'report' | 'map' | 'passport' | 'insights' | 'admin';
+export type AppView =
+  | 'home'
+  | 'dashboard'
+  | 'report'
+  | 'map'
+  | 'passport'
+  | 'insights'
+  | 'how_it_works'
+  | 'about'
+  | 'admin';
 
 export interface Department {
   id: string;

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, ShieldCheck, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { COIMBATORE_AREAS } from '../lib/utils';
 
@@ -9,6 +9,7 @@ export const AuthModal: React.FC = () => {
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [wardArea, setWardArea] = useState(COIMBATORE_AREAS[0].name);
@@ -38,28 +39,32 @@ export const AuthModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-inverse/55 p-4 backdrop-blur-sm">
+      <div className="relative w-full max-w-lg rounded-3xl border border-line bg-surface p-7 shadow-2xl">
         <button
           type="button"
           onClick={() => setAuthModalOpen(false)}
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+          className="absolute right-4 top-4 rounded-full p-1.5 text-ink-2 hover:bg-surface-2 hover:text-ink"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <img
-          src="/logo.png"
-          alt={t.appName}
-          className="mb-4 h-16 w-auto object-contain sm:h-20"
-        />
+        <div className="flex flex-col items-center text-center">
+          <img
+            src="/logo.png"
+            alt={t.appName}
+            className="mb-3 h-16 w-auto object-contain sm:h-20"
+          />
+          <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft text-primary">
+            <ShieldCheck className="h-5 w-5" />
+          </div>
+          <h2 className="text-2xl font-bold text-ink">
+            {mode === 'signin' ? 'Access Your Fix My City Account' : t.auth.register}
+          </h2>
+          <p className="mt-1 text-sm text-ink-2">{t.auth.welcomeBack}</p>
+        </div>
 
-        <h2 className="text-xl font-bold text-slate-900">
-          {mode === 'signin' ? t.auth.signIn : t.auth.register}
-        </h2>
-        <p className="mt-1 text-sm text-slate-500">{t.auth.welcomeBack}</p>
-
-        <div className="mt-4 flex gap-2 border-b border-slate-200 pb-2">
+        <div className="mt-5 grid grid-cols-2 rounded-full border border-line bg-surface-2 p-1">
           <button
             type="button"
             onClick={() => {
@@ -67,8 +72,8 @@ export const AuthModal: React.FC = () => {
               setError(null);
               setInfo(null);
             }}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
-              mode === 'signin' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+            className={`rounded-full py-2 text-xs font-semibold transition ${
+              mode === 'signin' ? 'bg-surface text-ink shadow-xs' : 'text-ink-2 hover:text-ink'
             }`}
           >
             {t.auth.signIn}
@@ -80,46 +85,46 @@ export const AuthModal: React.FC = () => {
               setError(null);
               setInfo(null);
             }}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
-              mode === 'register' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+            className={`rounded-full py-2 text-xs font-semibold transition ${
+              mode === 'register' ? 'bg-surface text-ink shadow-xs' : 'text-ink-2 hover:text-ink'
             }`}
           >
             {t.auth.register}
           </button>
         </div>
 
-        <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3">
+        <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-3.5">
           {mode === 'register' && (
             <>
               <div>
-                <label className="block text-xs font-medium text-slate-700">{t.auth.fullName}</label>
+                <label className="block text-xs font-semibold text-ink">{t.auth.fullName}</label>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
-                  placeholder="e.g. Ananya Krishnan"
+                  className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
+                  placeholder="e.g. Karthik Subramanian"
                 />
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">{t.auth.phone}</label>
+                  <label className="block text-xs font-semibold text-ink">{t.auth.phone}</label>
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
                     placeholder="+91 98422 00000"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">{t.auth.wardArea}</label>
+                  <label className="block text-xs font-semibold text-ink">{t.auth.wardArea}</label>
                   <select
                     value={wardArea}
                     onChange={(e) => setWardArea(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink focus:border-primary focus:bg-surface focus:outline-none"
                   >
                     {COIMBATORE_AREAS.map((area) => (
                       <option key={area.name} value={area.name}>
@@ -133,38 +138,52 @@ export const AuthModal: React.FC = () => {
           )}
 
           <div>
-            <label className="block text-xs font-medium text-slate-700">{t.auth.email}</label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
-              placeholder="citizen@fixmycity.in"
-            />
+            <label className="block text-xs font-semibold text-ink">{t.auth.email}</label>
+            <div className="relative mt-1 flex items-center">
+              <Mail className="pointer-events-none absolute left-3.5 h-4 w-4 text-ink-2" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-xl border border-line bg-surface-2 py-2.5 pl-10 pr-3.5 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
+                placeholder="karthik.rs@coimbatore.in"
+              />
+            </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700">{t.auth.password}</label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
-              placeholder="••••••••"
-            />
+            <label className="block text-xs font-semibold text-ink">{t.auth.password}</label>
+            <div className="relative mt-1 flex items-center">
+              <Lock className="pointer-events-none absolute left-3.5 h-4 w-4 text-ink-2" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-xl border border-line bg-surface-2 py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink-2 focus:border-primary focus:bg-surface focus:outline-none"
+                placeholder="Enter your password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label="Toggle password visibility"
+                className="absolute right-3 text-ink-2 hover:text-ink"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           {error && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+            <div className="rounded-xl border border-danger/30 bg-danger/10 px-3.5 py-2.5 text-xs font-medium text-danger">
               {error}
             </div>
           )}
 
           {info && (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+            <div className="rounded-xl border border-success/30 bg-success/10 px-3.5 py-2.5 text-xs font-medium text-success">
               {info}
             </div>
           )}
@@ -172,10 +191,18 @@ export const AuthModal: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="w-full rounded-full bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition hover:opacity-90 disabled:opacity-60"
           >
-            {submitting ? 'Please wait...' : mode === 'signin' ? t.auth.signIn : t.auth.register}
+            {submitting
+              ? 'Please wait...'
+              : mode === 'signin'
+                ? 'Sign In to Fix My City'
+                : t.auth.register}
           </button>
+
+          <p className="pt-1 text-center text-xs text-ink-2">
+            Secured with Supabase Auth · Coimbatore Civic Platform
+          </p>
         </form>
       </div>
     </div>

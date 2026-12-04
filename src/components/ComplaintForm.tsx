@@ -166,12 +166,12 @@ export const ComplaintForm: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h1 className="text-2xl font-bold text-slate-900">{t.report.title}</h1>
-        <p className="mt-1 text-sm text-slate-500">{t.report.subtitle}</p>
+      <div className="rounded-3xl border border-line bg-surface p-6 shadow-xs sm:p-8">
+        <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t.report.title}</h1>
+        <p className="mt-1 text-sm text-ink-2">{t.report.subtitle}</p>
 
-        <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-blue-100 bg-blue-50/70 p-3 text-xs text-blue-900">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+        <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-primary/20 bg-primary-soft p-3.5 text-xs text-ink">
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <span>{t.report.aiNote}</span>
         </div>
 
@@ -484,7 +484,7 @@ export const ComplaintForm: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-on-primary shadow-sm transition hover:opacity-90 disabled:opacity-60"
           >
             <Send className="h-4 w-4" />
             <span>{submitting ? 'Submitting...' : t.report.submitBtn}</span>

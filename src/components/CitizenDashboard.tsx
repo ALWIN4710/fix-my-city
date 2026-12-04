@@ -61,15 +61,15 @@ export const CitizenDashboard: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 p-6 text-white shadow-sm sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-line bg-inverse p-7 text-on-inverse shadow-sm sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold">{t.dashboard.title}</h1>
-          <p className="mt-1 text-sm text-blue-100">{t.dashboard.subtitle}</p>
+          <h1 className="text-2xl font-bold sm:text-3xl">{t.dashboard.title}</h1>
+          <p className="mt-1 text-sm text-slate-300">{t.dashboard.subtitle}</p>
         </div>
         <button
           type="button"
           onClick={() => (user ? setActiveView('report') : setAuthModalOpen(true))}
-          className="inline-flex items-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 shadow-sm hover:bg-blue-50 sm:self-auto"
+          className="inline-flex items-center gap-2 self-start rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary shadow-sm transition hover:opacity-90 sm:self-auto"
         >
           <FilePlus2 className="h-4 w-4" />
           <span>{t.dashboard.newComplaintBtn}</span>
@@ -78,31 +78,33 @@ export const CitizenDashboard: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">{t.dashboard.totalReports}</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{myComplaints.length}</p>
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+          <p className="text-xs font-semibold text-ink-2">{t.dashboard.totalReports}</p>
+          <p className="mt-1 text-3xl font-bold tabular-nums text-ink">{myComplaints.length}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">{t.dashboard.activeIssues}</p>
-          <p className="mt-1 text-2xl font-bold text-amber-600">{activeCount}</p>
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+          <p className="text-xs font-semibold text-ink-2">{t.dashboard.activeIssues}</p>
+          <p className="mt-1 text-3xl font-bold tabular-nums text-warning">{activeCount}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">{t.dashboard.resolvedIssues}</p>
-          <p className="mt-1 text-2xl font-bold text-emerald-600">{resolvedCount}</p>
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+          <p className="text-xs font-semibold text-ink-2">{t.dashboard.resolvedIssues}</p>
+          <p className="mt-1 text-3xl font-bold tabular-nums text-success">{resolvedCount}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">{t.dashboard.savedIssues}</p>
-          <p className="mt-1 text-2xl font-bold text-blue-600">{savedComplaints.length}</p>
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+          <p className="text-xs font-semibold text-ink-2">{t.dashboard.savedIssues}</p>
+          <p className="mt-1 text-3xl font-bold tabular-nums text-primary">{savedComplaints.length}</p>
         </div>
       </div>
 
       {/* Sub-tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line pb-3">
         <button
           type="button"
           onClick={() => setDashboardTab('my')}
-          className={`rounded-lg px-3.5 py-2 text-sm font-medium ${
-            tab === 'my' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
+          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+            tab === 'my'
+              ? 'border border-primary bg-primary-soft text-ink'
+              : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
           }`}
         >
           {t.dashboard.myComplaints} ({myComplaints.length})
@@ -110,8 +112,10 @@ export const CitizenDashboard: React.FC = () => {
         <button
           type="button"
           onClick={() => setDashboardTab('city')}
-          className={`rounded-lg px-3.5 py-2 text-sm font-medium ${
-            tab === 'city' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
+          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+            tab === 'city'
+              ? 'border border-primary bg-primary-soft text-ink'
+              : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
           }`}
         >
           {t.dashboard.allVerifiedTab} ({verifiedCityComplaints.length})
@@ -119,8 +123,10 @@ export const CitizenDashboard: React.FC = () => {
         <button
           type="button"
           onClick={() => setDashboardTab('saved')}
-          className={`rounded-lg px-3.5 py-2 text-sm font-medium ${
-            tab === 'saved' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
+          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+            tab === 'saved'
+              ? 'border border-primary bg-primary-soft text-ink'
+              : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
           }`}
         >
           {t.dashboard.savedTab} ({savedComplaints.length})
@@ -131,13 +137,13 @@ export const CitizenDashboard: React.FC = () => {
             setDashboardTab('notifications');
             void refreshNotifications();
           }}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'notifications'
-              ? 'bg-slate-900 text-white'
-              : 'bg-white text-slate-600 hover:bg-slate-100'
+              ? 'border border-primary bg-primary-soft text-ink'
+              : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
           }`}
         >
-          <Bell className="h-4 w-4" />
+          <Bell className="h-3.5 w-3.5" />
           <span>
             {t.dashboard.notificationsTab} ({unreadNotifs})
           </span>
@@ -370,7 +376,7 @@ export const CitizenDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openPassport(item.complaintCode)}
-                    className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                    className="text-xs font-semibold text-primary hover:underline"
                   >
                     {t.dashboard.viewPassport} →
                   </button>

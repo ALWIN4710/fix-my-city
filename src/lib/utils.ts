@@ -106,30 +106,30 @@ export function formatDateTime(iso: string): string {
 }
 
 export const STATUS_COLORS: Record<ComplaintStatus, string> = {
-  submitted: '#64748b',
-  verified: '#2563eb',
-  assigned: '#7c3aed',
-  in_progress: '#d97706',
-  resolved: '#16a34a',
-  rejected: '#dc2626',
+  submitted: '#66686D',
+  verified: '#00AE96',
+  assigned: '#2C86D0',
+  in_progress: '#C97D00',
+  resolved: '#159A49',
+  rejected: '#D32F34',
   duplicate: '#9ca3af',
-  reopened: '#e11d48',
+  reopened: '#F44C26',
 };
 
 export const SEVERITY_BADGE_CLASSES: Record<ComplaintSeverity, string> = {
-  low: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  medium: 'bg-amber-50 text-amber-700 border-amber-200',
-  high: 'bg-orange-50 text-orange-700 border-orange-200',
-  critical: 'bg-rose-50 text-rose-700 border-rose-200',
+  low: 'bg-success/10 text-success border-success/25',
+  medium: 'bg-warning/10 text-warning border-warning/25',
+  high: 'bg-primary-soft text-primary border-primary/30',
+  critical: 'bg-danger/10 text-danger border-danger/30',
 };
 
 export const STATUS_BADGE_CLASSES: Record<ComplaintStatus, string> = {
-  submitted: 'bg-slate-100 text-slate-700 border-slate-200',
-  verified: 'bg-blue-50 text-blue-700 border-blue-200',
-  assigned: 'bg-violet-50 text-violet-700 border-violet-200',
-  in_progress: 'bg-amber-50 text-amber-700 border-amber-200',
-  resolved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  rejected: 'bg-rose-50 text-rose-700 border-rose-200',
-  duplicate: 'bg-zinc-100 text-zinc-600 border-zinc-200',
-  reopened: 'bg-pink-50 text-pink-700 border-pink-200',
+  submitted: 'bg-surface-2 text-ink-2 border-line',
+  verified: 'bg-tertiary/15 text-tertiary border-tertiary/30',
+  assigned: 'bg-secondary/15 text-secondary border-secondary/30',
+  in_progress: 'bg-warning/15 text-warning border-warning/30',
+  resolved: 'bg-success/15 text-success border-success/30',
+  rejected: 'bg-danger/15 text-danger border-danger/30',
+  duplicate: 'bg-surface-2 text-ink-2 border-line',
+  reopened: 'bg-primary-soft text-primary border-primary/30',
 };

@@ -1,16 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
-  BarChart3,
   Bell,
-  FilePlus2,
   Languages,
-  LayoutDashboard,
-  LogIn,
   LogOut,
-  MapPinned,
-  ShieldCheck,
-  Ticket,
+  Menu,
   UserCheck,
+  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { AppView } from '../types/domain';
@@ -29,118 +24,161 @@ export const Navbar: React.FC = () => {
     signOut,
   } = useApp();
 
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
-  const navItems: Array<{ id: AppView; label: string; icon: React.ReactNode }> = [
-    { id: 'dashboard', label: t.nav.dashboard, icon: <LayoutDashboard className="h-4 w-4" /> },
-    { id: 'report', label: t.nav.report, icon: <FilePlus2 className="h-4 w-4" /> },
-    { id: 'map', label: t.nav.map, icon: <MapPinned className="h-4 w-4" /> },
-    { id: 'passport', label: t.nav.passport, icon: <Ticket className="h-4 w-4" /> },
-    { id: 'insights', label: t.nav.insights, icon: <BarChart3 className="h-4 w-4" /> },
-    { id: 'admin', label: t.nav.admin, icon: <ShieldCheck className="h-4 w-4" /> },
+  const navItems: Array<{ id: AppView; label: string }> = [
+    { id: 'home', label: t.nav.home },
+    ...(user ? [{ id: 'dashboard' as AppView, label: t.nav.dashboard }] : []),
+    { id: 'map', label: t.nav.map },
+    { id: 'report', label: t.nav.report },
+    { id: 'passport', label: t.nav.passport },
+    { id: 'insights', label: t.nav.insights },
+    { id: 'how_it_works', label: t.nav.howItWorks },
+    { id: 'about', label: t.nav.about },
+    ...(user?.role === 'admin' || user?.role === 'department'
+      ? [{ id: 'admin' as AppView, label: t.nav.admin }]
+      : []),
   ];
 
+  const handleNav = (id: AppView) => {
+    setActiveView(id);
+    setMobileOpen(false);
+  };
+
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
-        <button
-          type="button"
-          onClick={() => setActiveView('dashboard')}
-          className="flex items-center text-left"
-        >
-          <img
-            src="/logo.png"
-            alt={t.appName}
-            className="h-16 w-auto object-contain sm:h-20"
-          />
-        </button>
-
-        <nav className="flex flex-wrap items-center gap-1">
-          {navItems.map((item) => {
-            const active = activeView === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveView(item.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  active
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                }`}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
+    <div className="sticky top-0 z-30 w-full px-3 pt-3 sm:px-6">
+      <header className="mx-auto max-w-7xl rounded-full border border-line bg-surface/95 px-4 py-2 shadow-md backdrop-blur sm:px-6">
+        <div className="flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={toggleLanguage}
-            title="Switch Language (English / Tamil)"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            onClick={() => handleNav('home')}
+            className="flex shrink-0 items-center text-left"
           >
-            <Languages className="h-3.5 w-3.5 text-blue-600" />
-            <span>{language === 'en' ? 'தமிழ்' : 'English'}</span>
+            <img
+              src="/logo.png"
+              alt={t.appName}
+              className="h-14 w-auto object-contain sm:h-16"
+            />
           </button>
 
-          {user && (
+          <nav className="hidden items-center gap-4 xl:flex" aria-label="Primary Navigation">
+            {navItems.map((item) => {
+              const active = activeView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNav(item.id)}
+                  className={`whitespace-nowrap border-b-2 pb-0.5 text-sm font-semibold transition ${
+                    active
+                      ? 'border-primary text-ink'
+                      : 'border-transparent text-ink-2 hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
-              onClick={openNotifications}
-              className="relative rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
-              title="Notifications"
+              onClick={toggleLanguage}
+              title="Switch Language (English / Tamil)"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-primary-soft"
             >
-              <Bell className="h-4 w-4" />
-              {unreadCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white">
-                  {unreadCount}
-                </span>
-              )}
+              <Languages className="h-3.5 w-3.5 text-primary" />
+              <span>{language === 'en' ? 'தமிழ்' : 'English'}</span>
             </button>
-          )}
 
-          {user ? (
-            <div className="flex items-center gap-2">
+            {user && (
+              <button
+                type="button"
+                onClick={openNotifications}
+                className="relative rounded-full border border-line bg-surface p-2 text-ink-2 hover:bg-surface-2 hover:text-ink"
+                title="Notifications"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-danger text-[10px] font-bold text-on-danger">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+            )}
+
+            {user ? (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setAuthModalOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-1.5 text-left hover:bg-primary-soft"
+                >
+                  <UserCheck className="h-4 w-4 text-primary" />
+                  <div className="hidden sm:block">
+                    <p className="max-w-[120px] truncate text-xs font-semibold text-ink">
+                      {user.fullName}
+                    </p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-primary">
+                      {t.roles[user.role]}
+                    </p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  title={t.auth.signOut}
+                  className="rounded-full border border-line p-2 text-ink-2 hover:bg-primary-soft hover:text-danger"
+                >
+                  <LogOut className="h-4 w-4" />
+                </button>
+              </div>
+            ) : (
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-left hover:bg-slate-100"
+                className="inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-on-primary shadow-xs transition hover:opacity-90 sm:text-sm"
               >
-                <UserCheck className="h-4 w-4 text-blue-600" />
-                <div className="hidden sm:block">
-                  <p className="max-w-[140px] truncate text-xs font-semibold text-slate-900">
-                    {user.fullName}
-                  </p>
-                  <p className="text-[10px] font-medium uppercase tracking-wide text-blue-700">
-                    {t.roles[user.role]}
-                  </p>
-                </div>
+                <span>Get Started</span>
               </button>
-              <button
-                type="button"
-                onClick={() => void signOut()}
-                title={t.auth.signOut}
-                className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
-            </div>
-          ) : (
+            )}
+
             <button
               type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="rounded-full border border-line p-2 text-ink xl:hidden"
             >
-              <LogIn className="h-3.5 w-3.5" />
-              <span>{t.auth.signIn}</span>
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
-          )}
+          </div>
         </div>
-      </div>
-    </header>
+
+        {mobileOpen && (
+          <div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3 xl:hidden">
+            {navItems.map((item) => {
+              const active = activeView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNav(item.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    active
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-surface-2 text-ink-2 hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </header>
+    </div>
   );
 };

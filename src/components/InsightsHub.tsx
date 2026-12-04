@@ -79,20 +79,20 @@ export const InsightsHub: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 p-6 text-white shadow-sm">
-        <h1 className="text-2xl font-bold">{t.insights.title}</h1>
-        <p className="mt-1 text-sm text-emerald-50">{t.insights.subtitle}</p>
+      <div className="rounded-3xl border border-line bg-inverse p-7 text-on-inverse shadow-sm">
+        <h1 className="text-2xl font-bold sm:text-3xl">{t.insights.title}</h1>
+        <p className="mt-1 text-sm text-slate-300">{t.insights.subtitle}</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-line pb-3">
         <button
           type="button"
           onClick={() => setTab('areas')}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'areas'
-              ? 'bg-slate-900 text-white'
-              : 'bg-white text-slate-600 hover:bg-slate-100'
+              ? 'border border-primary bg-primary-soft text-ink'
+              : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
           }`}
         >
           <BarChart3 className="h-4 w-4" />
@@ -101,10 +101,10 @@ export const InsightsHub: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('before_after')}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'before_after'
-              ? 'bg-slate-900 text-white'
-              : 'bg-white text-slate-600 hover:bg-slate-100'
+              ? 'border border-primary bg-primary-soft text-ink'
+              : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
           }`}
         >
           <Award className="h-4 w-4" />
@@ -115,10 +115,10 @@ export const InsightsHub: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('survey')}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
             tab === 'survey'
-              ? 'bg-slate-900 text-white'
-              : 'bg-white text-slate-600 hover:bg-slate-100'
+              ? 'border border-primary bg-primary-soft text-ink'
+              : 'border border-line bg-surface text-ink-2 hover:bg-surface-2'
           }`}
         >
           <Megaphone className="h-4 w-4" />
@@ -434,7 +434,7 @@ export const InsightsHub: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+                className="w-full rounded-full bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition hover:opacity-90"
               >
                 {t.insights.surveySubmitBtn}
               </button>

@@ -81,7 +81,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [language, setLanguage] = useState<Language>(() => complaintService.getLanguage());
-  const [activeView, setActiveView] = useState<AppView>('map');
+  const [activeView, setActiveView] = useState<AppView>('home');
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>('my');
   const [selectedPassportCode, setSelectedPassportCode] = useState<string | null>(null);
   const [complaints, setComplaints] = useState<Complaint[]>([]);
@@ -266,7 +266,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     await complaintService.signOut();
     setUser(null);
     await loadUserContextData(null);
-    setActiveView('map');
+    setActiveView('home');
     setAuthModalOpen(true);
   };
 

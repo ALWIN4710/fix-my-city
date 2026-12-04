@@ -4,11 +4,14 @@ export interface Translations {
   appName: string;
   tagline: string;
   nav: {
+    home: string;
     dashboard: string;
     report: string;
     map: string;
     passport: string;
     insights: string;
+    howItWorks: string;
+    about: string;
     admin: string;
   };
   roles: Record<UserRole, string>;
@@ -137,11 +140,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     appName: 'FIX MY CITY',
     tagline: 'Coimbatore Smart Civic Complaint Platform',
     nav: {
-      dashboard: 'Citizen Dashboard',
-      report: 'Report Issue',
-      map: 'City Map',
-      passport: 'Problem Passport',
-      insights: 'Insights & Voice',
+      home: 'Home',
+      dashboard: 'Dashboard',
+      report: 'Report a Problem',
+      map: 'Explore Issues',
+      passport: 'Track Passport',
+      insights: 'Insights & Survey',
+      howItWorks: 'How It Works',
+      about: 'About',
       admin: 'Admin & Dept',
     },
     roles: {
@@ -295,11 +301,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     appName: 'FIX MY CITY',
     tagline: 'கோயம்புத்தூர் ஸ்மார்ட் நகர பொதுப் புகார் தளம்',
     nav: {
-      dashboard: 'குடிமகன் முகப்பு',
+      home: 'முகப்பு',
+      dashboard: 'முகப்புப் பலகை',
       report: 'புகார் பதிவு',
-      map: 'நகர வரைபடம்',
-      passport: 'பிராப்ளம் பாஸ்போர்ட்',
-      insights: 'பகுதி & மக்கள் குரல்',
+      map: 'பிரச்சனைகள்',
+      passport: 'பாஸ்போர்ட்',
+      insights: 'பகுதி & குரல்',
+      howItWorks: 'செயல்முறை',
+      about: 'எங்களைப் பற்றி',
       admin: 'நிர்வாகம் & துறை',
     },
     roles: {

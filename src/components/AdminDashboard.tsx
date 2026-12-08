@@ -411,10 +411,10 @@ export const AdminDashboard: React.FC = () => {
 
                         <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2">
                           <Camera className="h-3.5 w-3.5 text-emerald-600" />
-                          <span>{afterPhoto ? 'After Photo Ready' : 'Upload After Proof'}</span>
+                          <span>{afterPhoto ? 'After Photo Ready' : 'Click / Upload After Photo'}</span>
                           <input
                             type="file"
-                            accept="image/jpeg,image/png,image/webp"
+                            accept="image/*"
                             onChange={(e) => void handleAfterPhotoUpload(complaint.id, e)}
                             className="hidden"
                           />
@@ -425,7 +425,7 @@ export const AdminDashboard: React.FC = () => {
                           <span>{afterVideo ? 'After Video Ready' : 'Upload After Video'}</span>
                           <input
                             type="file"
-                            accept="video/mp4,video/webm,video/quicktime"
+                            accept="video/*"
                             onChange={(e) => void handleAfterVideoUpload(complaint.id, e)}
                             className="hidden"
                           />

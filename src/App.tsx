@@ -49,7 +49,15 @@ const SupabaseSetupNotice: React.FC = () => (
 );
 
 const MainShell: React.FC = () => {
-  const { activeView, loading, errorBanner, user, setActiveView, setAuthModalOpen } = useApp();
+  const {
+    activeView,
+    loading,
+    errorBanner,
+    retryBootstrap,
+    user,
+    setActiveView,
+    setAuthModalOpen,
+  } = useApp();
 
   const showFloatingReport =
     isSupabaseConfigured && (activeView === 'map' || activeView === 'dashboard');
@@ -59,8 +67,17 @@ const MainShell: React.FC = () => {
       <Navbar />
       <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-4 sm:px-6 sm:py-6">
         {errorBanner && (
-          <div className="mb-4 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-xs font-medium text-danger">
-            Supabase Error: {errorBanner}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-xs font-medium text-danger">
+            <span>
+              Connection Error: {errorBanner}. Make sure your device/emulator has internet &amp; DNS access.
+            </span>
+            <button
+              type="button"
+              onClick={() => void retryBootstrap()}
+              className="rounded-lg border border-danger/40 bg-surface px-3 py-1 font-semibold text-danger hover:bg-danger/10"
+            >
+              Retry
+            </button>
           </div>
         )}
         {!isSupabaseConfigured ? (

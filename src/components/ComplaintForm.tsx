@@ -109,6 +109,7 @@ export const ComplaintForm: React.FC = () => {
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     setPhotoError(null);
     setPhotoFile(file);
@@ -124,6 +125,7 @@ export const ComplaintForm: React.FC = () => {
 
   const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     setVideoError(null);
     setUploadingVideo(true);
@@ -320,28 +322,49 @@ export const ComplaintForm: React.FC = () => {
             <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
               {t.report.photoEvidence} &amp; Video
             </label>
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-primary/40 bg-primary-soft px-4 py-2.5 text-xs font-semibold text-ink hover:opacity-90">
                 <Camera className="h-4 w-4 text-primary" />
-                <span>{t.report.captureOrUpload}</span>
+                <span>Click Photo (Camera)</span>
                 <input
                   type="file"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/*"
                   capture="environment"
                   onChange={(e) => void handleImageUpload(e)}
                   className="hidden"
                 />
               </label>
 
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-2">
-                <Video className="h-4 w-4 text-tertiary" />
-                <span>
-                  {uploadingVideo ? 'Uploading video...' : 'Record or Upload Video (max 25 MB)'}
-                </span>
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-2">
+                <Camera className="h-4 w-4 text-ink-2" />
+                <span>Upload Image</span>
                 <input
                   type="file"
-                  accept="video/mp4,video/webm,video/quicktime"
+                  accept="image/*"
+                  onChange={(e) => void handleImageUpload(e)}
+                  className="hidden"
+                />
+              </label>
+
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-tertiary/40 bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-2">
+                <Video className="h-4 w-4 text-tertiary" />
+                <span>{uploadingVideo ? 'Uploading video...' : 'Record Video (Camera)'}</span>
+                <input
+                  type="file"
+                  accept="video/*"
                   capture="environment"
+                  disabled={uploadingVideo}
+                  onChange={(e) => void handleVideoUpload(e)}
+                  className="hidden"
+                />
+              </label>
+
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-2">
+                <Video className="h-4 w-4 text-ink-2" />
+                <span>Upload Video (max 25 MB)</span>
+                <input
+                  type="file"
+                  accept="video/*"
                   disabled={uploadingVideo}
                   onChange={(e) => void handleVideoUpload(e)}
                   className="hidden"

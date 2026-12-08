@@ -82,24 +82,96 @@ async function uploadToComplaintBucket(file: File, folder: string, fallbackExt: 
   return data.publicUrl;
 }
 
+function normalizeImageFile(file: File): File {
+  const lower = file.name.toLowerCase();
+  let mime = file.type.toLowerCase();
+  if (mime === 'image/jpg') mime = 'image/jpeg';
+  if (!mime) {
+    if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) mime = 'image/jpeg';
+    else if (lower.endsWith('.png')) mime = 'image/png';
+    else if (lower.endsWith('.webp')) mime = 'image/webp';
+  }
+  return mime && mime !== file.type ? new File([file], file.name, { type: mime }) : file;
+}
+
+function normalizeVideoFile(file: File): File {
+  const lower = file.name.toLowerCase();
+  let mime = file.type.toLowerCase();
+  if (!mime) {
+    if (lower.endsWith('.mp4') || lower.endsWith('.m4v')) mime = 'video/mp4';
+    else if (lower.endsWith('.webm')) mime = 'video/webm';
+    else if (lower.endsWith('.mov')) mime = 'video/quicktime';
+  }
+  return mime && mime !== file.type ? new File([file], file.name, { type: mime }) : file;
+}
+
+async function compressImageIfNeeded(file: File): Promise<File> {
+  if (
+    file.size <= MAX_EVIDENCE_BYTES ||
+    typeof document === 'undefined' ||
+    !ALLOWED_IMAGE_TYPES.includes(file.type as (typeof ALLOWED_IMAGE_TYPES)[number])
+  ) {
+    return file;
+  }
+
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const maxDim = 1920;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve(file);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            resolve(file);
+            return;
+          }
+          const name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+          resolve(new File([blob], name, { type: 'image/jpeg' }));
+        },
+        'image/jpeg',
+        0.82
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(file);
+    };
+    img.src = objectUrl;
+  });
+}
+
 /**
  * Uploads evidence image to the Supabase `complaint-evidence` storage bucket.
  */
 export async function uploadEvidenceFile(file: File, folder = 'general'): Promise<string> {
-  const check = validateEvidenceFile(file);
+  const normalized = normalizeImageFile(file);
+  const prepared = await compressImageIfNeeded(normalized);
+  const check = validateEvidenceFile(prepared);
   if (!check.valid) {
     throw new Error(check.error);
   }
-  return uploadToComplaintBucket(file, folder, 'jpg');
+  return uploadToComplaintBucket(prepared, folder, 'jpg');
 }
 
 /**
  * Uploads evidence video to the Supabase `complaint-evidence` storage bucket.
  */
 export async function uploadEvidenceVideo(file: File, folder = 'videos'): Promise<string> {
-  const check = validateEvidenceVideo(file);
+  const prepared = normalizeVideoFile(file);
+  const check = validateEvidenceVideo(prepared);
   if (!check.valid) {
     throw new Error(check.error);
   }
-  return uploadToComplaintBucket(file, folder, 'mp4');
+  return uploadToComplaintBucket(prepared, folder, 'mp4');
 }

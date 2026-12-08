@@ -33,6 +33,12 @@ export const AuthModal: React.FC = () => {
         if (res.error) setError(res.error);
         if (res.info) setInfo(res.info);
       }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Network error. Please check your internet connection and try again.'
+      );
     } finally {
       setSubmitting(false);
     }

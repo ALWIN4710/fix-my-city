@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Fix My City</string>
+    <string name="title_activity_main">Fix My City</string>
+    <string name="package_name">com.fixmycity.coimbatore</string>
+    <string name="custom_url_scheme">com.fixmycity.coimbatore</string>
+</resources>

@@ -52,6 +52,7 @@ interface AppContextValue {
   soundEnabled: boolean;
   loading: boolean;
   errorBanner: string | null;
+  retryBootstrap: () => Promise<void>;
   authModalOpen: boolean;
   setAuthModalOpen: (open: boolean) => void;
   setActiveView: (view: AppView) => void;
@@ -251,21 +252,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const signIn = async (email: string, password: string) => {
-    const res = await complaintService.signIn(email, password);
-    if (res.error) return res.error;
-    setUser(res.user);
-    const [loadedComplaints] = await Promise.all([
-      complaintService.getComplaints(),
-      loadUserContextData(res.user),
-    ]);
-    setComplaints(loadedComplaints);
-    if (res.user && (res.user.role === 'admin' || res.user.role === 'department')) {
-      setActiveView('admin');
-    } else {
-      setActiveView('dashboard');
+    try {
+      const res = await complaintService.signIn(email, password);
+      if (res.error) return res.error;
+      setUser(res.user);
+      setErrorBanner(null);
+      const [loadedComplaints, loadedDepartments, loadedSurveys] = await Promise.all([
+        complaintService.getComplaints(),
+        departments.length > 0 ? Promise.resolve(departments) : complaintService.getDepartments(),
+        surveys.length > 0 ? Promise.resolve(surveys) : surveyService.getSurveys(),
+        loadUserContextData(res.user),
+      ]);
+      setComplaints(loadedComplaints);
+      setDepartments(loadedDepartments);
+      setSurveys(loadedSurveys);
+      if (res.user && (res.user.role === 'admin' || res.user.role === 'department')) {
+        setActiveView('admin');
+      } else {
+        setActiveView('dashboard');
+      }
+      setAuthModalOpen(false);
+      return undefined;
+    } catch (err) {
+      return err instanceof Error ? err.message : 'Unable to sign in. Please check your connection.';
     }
-    setAuthModalOpen(false);
-    return undefined;
   };
 
   const registerCitizen = async (params: {
@@ -275,14 +285,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     phone: string;
     wardArea: string;
   }) => {
-    const res = await complaintService.registerCitizen(params);
-    if (res.error) return { error: res.error };
-    if (res.info) return { info: res.info };
-    setUser(res.user);
-    await loadUserContextData(res.user);
-    setActiveView('dashboard');
-    setAuthModalOpen(false);
-    return {};
+    try {
+      const res = await complaintService.registerCitizen(params);
+      if (res.error) return { error: res.error };
+      if (res.info) return { info: res.info };
+      setUser(res.user);
+      setErrorBanner(null);
+      await loadUserContextData(res.user);
+      setActiveView('dashboard');
+      setAuthModalOpen(false);
+      return {};
+    } catch (err) {
+      return {
+        error: err instanceof Error ? err.message : 'Registration failed. Please check your connection.',
+      };
+    }
   };
 
   const signOut = async () => {
@@ -399,6 +416,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         soundEnabled,
         loading,
         errorBanner,
+        retryBootstrap: bootstrap,
         authModalOpen,
         setAuthModalOpen,
         setActiveView,

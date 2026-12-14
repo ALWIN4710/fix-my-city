@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
+  analyzeComplaintImage,
   analyzeImageHeuristic,
   classifyFromContextAndVisuals,
   getDepartmentForCategory,
@@ -108,5 +109,91 @@ describe('Phase 3 AI Image & Voice Services', () => {
     expect(getDepartmentForCategory('water_drainage').id).toBe('dept-water');
     expect(getDepartmentForCategory('pothole_roads').id).toBe('dept-roads');
     expect(getDepartmentForCategory('garbage_waste').id).toBe('dept-waste');
+  });
+
+  it('flags posters, screenshots, and unrelated graphics as invalid civic images', () => {
+    const hackathonPoster = classifyFromContextAndVisuals({
+      fileName: 'hackathon_banner_2026.jpg',
+      wardArea: 'RS Puram',
+      visualStats: {
+        meanBrightness: 210,
+        darkRatio: 0.04,
+        brightSpotRatio: 0.52,
+        nearWhiteRatio: 0.48,
+        waterTintRatio: 0.02,
+        colorfulClutterRatio: 0.34,
+        grayAsphaltRatio: 0.05,
+        bottomEdgeContrast: 8,
+      },
+    });
+    expect(hackathonPoster.isValidCivicIssue).toBe(false);
+    expect(hackathonPoster.invalidReason).toBeTruthy();
+
+    const noSignalImage = analyzeImageHeuristic({
+      fileName: 'random_graphic.png',
+      wardArea: 'RS Puram',
+    });
+    expect(noSignalImage.isValidCivicIssue).toBe(false);
+  });
+
+  it('rejects invalid images via Gemini Vision when API key is available', async () => {
+    const origFileReader = (globalThis as { FileReader?: unknown }).FileReader;
+    const origFetch = globalThis.fetch;
+    const origEnv = import.meta.env.VITE_GEMINI_API_KEY;
+
+    class MockFileReader {
+      result: string | null = null;
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      readAsDataURL() {
+        this.result = 'data:image/jpeg;base64,ZmFrZQ==';
+        this.onload?.();
+      }
+    }
+
+    try {
+      (globalThis as { FileReader?: unknown }).FileReader = MockFileReader;
+      import.meta.env.VITE_GEMINI_API_KEY = 'test-key';
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      isValidCivicIssue: false,
+                      invalidReason: 'Uploaded image is a hackathon promotional poster.',
+                      detectedIssue: 'Event poster',
+                      suggestedTitle: '',
+                      suggestedDescription: '',
+                      suggestedCategory: 'other',
+                      suggestedSeverity: 'low',
+                      confidence: 1,
+                      reasoning: 'Promotional text and prize pool banner.',
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      });
+      globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+      const fakeFile = new File(['fake'], 'poster.jpg', { type: 'image/jpeg' });
+      const result = await analyzeComplaintImage({ file: fakeFile, wardArea: 'RS Puram' });
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(String(fetchMock.mock.calls[0][0])).toContain('gemini-3.5-flash-lite:generateContent');
+      expect(result.source).toBe('gemini');
+      expect(result.isValidCivicIssue).toBe(false);
+      expect(result.invalidReason).toContain('hackathon promotional poster');
+    } finally {
+      (globalThis as { FileReader?: unknown }).FileReader = origFileReader;
+      globalThis.fetch = origFetch;
+      import.meta.env.VITE_GEMINI_API_KEY = origEnv;
+    }
   });
 });

@@ -2,6 +2,8 @@ import { DEFAULT_DEPARTMENTS } from '../lib/departments';
 import type { ComplaintCategory, ComplaintSeverity } from '../types/domain';
 
 export interface AiImageAnalysisResult {
+  isValidCivicIssue: boolean;
+  invalidReason?: string;
   detectedIssue: string;
   suggestedTitle: string;
   suggestedDescription: string;
@@ -29,6 +31,7 @@ export interface VisualStats {
   colorfulClutterRatio: number;
   grayAsphaltRatio: number;
   bottomEdgeContrast: number;
+  nearWhiteRatio?: number;
 }
 
 const VALID_CATEGORIES: readonly ComplaintCategory[] = [
@@ -238,6 +241,7 @@ async function extractVisualStatsFromFile(file: File): Promise<VisualStats | nul
     let brightnessSum = 0;
     let darkCount = 0;
     let brightSpotCount = 0;
+    let nearWhiteCount = 0;
     let waterTintCount = 0;
     let colorfulCount = 0;
     let grayAsphaltCount = 0;
@@ -261,6 +265,7 @@ async function extractVisualStatsFromFile(file: File): Promise<VisualStats | nul
         brightnessSum += lum;
         if (lum < 55) darkCount += 1;
         if (lum > 220) brightSpotCount += 1;
+        if (lum >= 225 && sat <= 0.18) nearWhiteCount += 1;
         if (sat < 0.16 && lum >= 45 && lum <= 145) grayAsphaltCount += 1;
         if (sat >= 0.42 && lum > 50 && lum < 235) colorfulCount += 1;
         if (b > r + 12 && b >= g && lum > 45) waterTintCount += 1;
@@ -277,6 +282,7 @@ async function extractVisualStatsFromFile(file: File): Promise<VisualStats | nul
       meanBrightness: brightnessSum / totalPixels,
       darkRatio: darkCount / totalPixels,
       brightSpotRatio: brightSpotCount / totalPixels,
+      nearWhiteRatio: nearWhiteCount / totalPixels,
       waterTintRatio: waterTintCount / totalPixels,
       colorfulClutterRatio: colorfulCount / totalPixels,
       grayAsphaltRatio: grayAsphaltCount / totalPixels,
@@ -285,6 +291,28 @@ async function extractVisualStatsFromFile(file: File): Promise<VisualStats | nul
   } catch {
     return null;
   }
+}
+
+function buildInvalidImageResult(
+  wardArea: string,
+  reason: string,
+  source: 'gemini' | 'local_heuristic'
+): AiImageAnalysisResult {
+  const dept = getDepartmentForCategory('other');
+  return {
+    isValidCivicIssue: false,
+    invalidReason: reason,
+    detectedIssue: 'Invalid or unrelated image',
+    suggestedTitle: `Civic issue near ${wardArea}`,
+    suggestedDescription: reason,
+    suggestedCategory: 'other',
+    suggestedSeverity: 'low',
+    recommendedDepartmentId: dept.id,
+    recommendedDepartmentName: dept.name,
+    confidence: 0,
+    reasoning: reason,
+    source,
+  };
 }
 
 /**
@@ -319,6 +347,20 @@ export function classifyFromContextAndVisuals(params: {
 
   const stats = params.visualStats;
   if (stats) {
+    const nearWhiteRatio = stats.nearWhiteRatio ?? stats.brightSpotRatio;
+    if (
+      textParsed.suggestedCategory === 'other' &&
+      nearWhiteRatio >= 0.28 &&
+      stats.grayAsphaltRatio < 0.25 &&
+      stats.waterTintRatio < 0.18
+    ) {
+      return buildInvalidImageResult(
+        params.wardArea,
+        'This image appears to be a poster, screenshot, document, or unrelated graphic rather than a civic issue photo. Please upload a clear outdoor photo of the problem.',
+        'local_heuristic'
+      );
+    }
+
     // Nighttime or dimly lit scene with isolated bright glare points -> streetlight
     if (stats.darkRatio >= 0.48 || stats.meanBrightness < 72) {
       scores.streetlight += 0.48 + (stats.brightSpotRatio > 0.01 ? 0.16 : 0);
@@ -345,6 +387,14 @@ export function classifyFromContextAndVisuals(params: {
       scores.pothole_roads += 0.25;
       reasons.push('Dominant road asphalt surface');
     }
+  }
+
+  if (reasons.length === 0) {
+    return buildInvalidImageResult(
+      params.wardArea,
+      'This image does not show a recognizable civic issue (such as a pothole, garbage pile, broken streetlight, waterlogging, or safety hazard). Please upload a clear photo of the issue.',
+      'local_heuristic'
+    );
   }
 
   let bestCategory: ComplaintCategory = 'pothole_roads';
@@ -394,6 +444,7 @@ export function classifyFromContextAndVisuals(params: {
   };
 
   return {
+    isValidCivicIssue: true,
     detectedIssue: titles[bestCategory],
     suggestedTitle: titles[bestCategory],
     suggestedDescription: descriptions[bestCategory],
@@ -439,6 +490,24 @@ function fileToBase64Parts(file: File): Promise<{ mimeType: string; base64: stri
   });
 }
 
+const GEMINI_VISION_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-latest'] as const;
+
+function extractGeminiResponseText(json: {
+  candidates?: Array<{
+    content?: { parts?: Array<{ text?: string; thought?: boolean }> };
+  }>;
+}): string | null {
+  const parts = json.candidates?.[0]?.content?.parts;
+  if (!Array.isArray(parts)) return null;
+  const raw = parts
+    .filter((p) => !p.thought && typeof p.text === 'string')
+    .map((p) => p.text)
+    .join('')
+    .trim();
+  if (!raw) return null;
+  return raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+}
+
 export async function analyzeComplaintImage(params: {
   file?: File;
   fileName?: string;
@@ -449,26 +518,30 @@ export async function analyzeComplaintImage(params: {
   const imageParts = params.file ? await fileToBase64Parts(params.file) : null;
 
   if (apiKey && apiKey.trim().length > 0 && imageParts && !imageParts.mimeType.includes('svg')) {
-    try {
-      const notesLine = params.existingNotes?.trim()
-        ? `Citizen notes/voice context: "${params.existingNotes.trim()}"`
-        : 'No additional text notes provided yet.';
+    const notesLine = params.existingNotes?.trim()
+      ? `Citizen notes/voice context: "${params.existingNotes.trim()}"`
+      : 'No additional text notes provided yet.';
 
-      const prompt = `You are a civic complaint triage specialist for Coimbatore, India.
-Carefully inspect the uploaded photograph and location context (${params.wardArea}, Coimbatore).
+    const prompt = `You are a civic complaint triage specialist for Coimbatore, India.
+Carefully inspect the uploaded image and location context (${params.wardArea}, Coimbatore).
 ${notesLine}
 
-Classification rules:
+First, verify whether this image actually shows a real-world civic or public infrastructure issue.
+Set "isValidCivicIssue" to false if the image is a poster, banner, flyer, advertisement, screenshot, meme, text slide, document, selfie, indoor object, blank/unreadable image, or anything unrelated to civic/public infrastructure.
+
+Classification rules (when isValidCivicIssue is true):
 - "pothole_roads": dry road craters, broken asphalt, sunken patches, damaged tarmac.
 - "water_drainage": flooded streets, stagnant rainwater, overflowing sewage/stormwater grates, leaking water pipes.
 - "garbage_waste": overflowing bins, roadside plastic/organic trash dumps, litter piles.
 - "streetlight": dark/unlit streets at night, broken lamp heads, leaning/damaged street light poles.
 - "encroachment_safety": fallen trees/branches, blocked footpaths, exposed electrical wires, broken railings or traffic signal hazards.
-- "other": only if none of the above clearly apply.
+- "other": only if it is clearly a real civic issue that does not fit the above categories.
 
 Return ONLY valid JSON with these exact keys:
 {
-  "detectedIssue": "concise phrase of what is visibly wrong in the photo",
+  "isValidCivicIssue": true or false,
+  "invalidReason": "concise explanation why the image is not a valid civic complaint photo, or empty string if valid",
+  "detectedIssue": "concise phrase of what is visibly shown in the photo",
   "suggestedTitle": "clear complaint title under 70 characters",
   "suggestedDescription": "2 factual sentences describing the visible civic issue and impact",
   "suggestedCategory": "pothole_roads | garbage_waste | streetlight | water_drainage | encroachment_safety | other",
@@ -477,68 +550,84 @@ Return ONLY valid JSON with these exact keys:
   "reasoning": "1 short sentence explaining the visual evidence observed"
 }`;
 
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-          apiKey.trim()
-        )}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  { text: prompt },
-                  { inlineData: { mimeType: imageParts.mimeType, data: imageParts.base64 } },
-                ],
+    for (const model of GEMINI_VISION_MODELS) {
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+            apiKey.trim()
+          )}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    { text: prompt },
+                    { inlineData: { mimeType: imageParts.mimeType, data: imageParts.base64 } },
+                  ],
+                },
+              ],
+              generationConfig: {
+                temperature: 0.2,
+                responseMimeType: 'application/json',
               },
-            ],
-            generationConfig: {
-              temperature: 0.2,
-              responseMimeType: 'application/json',
-            },
-          }),
-        }
-      );
+            }),
+          }
+        );
 
-      if (response.ok) {
-        const json = (await response.json()) as {
-          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-        };
-        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (rawText) {
-          const parsed = JSON.parse(rawText) as Partial<AiImageAnalysisResult>;
-          const category = VALID_CATEGORIES.includes(
-            parsed.suggestedCategory as ComplaintCategory
-          )
-            ? (parsed.suggestedCategory as ComplaintCategory)
-            : 'other';
-          const severity = VALID_SEVERITIES.includes(
-            parsed.suggestedSeverity as ComplaintSeverity
-          )
-            ? (parsed.suggestedSeverity as ComplaintSeverity)
-            : 'medium';
-          const dept = getDepartmentForCategory(category);
-          return {
-            detectedIssue: parsed.detectedIssue ?? 'Civic issue detected',
-            suggestedTitle: parsed.suggestedTitle ?? `Civic issue near ${params.wardArea}`,
-            suggestedDescription:
-              parsed.suggestedDescription ?? 'Civic issue identified from uploaded photograph.',
-            suggestedCategory: category,
-            suggestedSeverity: severity,
-            recommendedDepartmentId: dept.id,
-            recommendedDepartmentName: dept.name,
-            confidence:
-              typeof parsed.confidence === 'number'
-                ? Math.max(0, Math.min(1, parsed.confidence))
-                : 0.88,
-            reasoning: parsed.reasoning ?? 'Analyzed directly from uploaded photograph via Gemini Vision.',
-            source: 'gemini',
-          };
+        if (!response.ok) {
+          continue;
         }
+
+        const json = (await response.json()) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ text?: string; thought?: boolean }> };
+          }>;
+        };
+        const rawText = extractGeminiResponseText(json);
+        if (!rawText) {
+          continue;
+        }
+
+        const parsed = JSON.parse(rawText) as Partial<AiImageAnalysisResult>;
+        if (parsed.isValidCivicIssue === false) {
+          const reason =
+            parsed.invalidReason?.trim() ||
+            `Uploaded image does not appear to depict a civic issue (${parsed.detectedIssue ?? 'unrelated image'}). Please upload a clear photo of the actual problem.`;
+          return buildInvalidImageResult(params.wardArea, reason, 'gemini');
+        }
+        const category = VALID_CATEGORIES.includes(
+          parsed.suggestedCategory as ComplaintCategory
+        )
+          ? (parsed.suggestedCategory as ComplaintCategory)
+          : 'other';
+        const severity = VALID_SEVERITIES.includes(
+          parsed.suggestedSeverity as ComplaintSeverity
+        )
+          ? (parsed.suggestedSeverity as ComplaintSeverity)
+          : 'medium';
+        const dept = getDepartmentForCategory(category);
+        return {
+          isValidCivicIssue: true,
+          detectedIssue: parsed.detectedIssue ?? 'Civic issue detected',
+          suggestedTitle: parsed.suggestedTitle ?? `Civic issue near ${params.wardArea}`,
+          suggestedDescription:
+            parsed.suggestedDescription ?? 'Civic issue identified from uploaded photograph.',
+          suggestedCategory: category,
+          suggestedSeverity: severity,
+          recommendedDepartmentId: dept.id,
+          recommendedDepartmentName: dept.name,
+          confidence:
+            typeof parsed.confidence === 'number'
+              ? Math.max(0, Math.min(1, parsed.confidence))
+              : 0.88,
+          reasoning: parsed.reasoning ?? 'Analyzed directly from uploaded photograph via Gemini Vision.',
+          source: 'gemini',
+        };
+      } catch {
+        // Try next available Gemini model or fall back cleanly to on-device triage
       }
-    } catch {
-      // Fall back cleanly to on-device visual + context triage
     }
   }
 

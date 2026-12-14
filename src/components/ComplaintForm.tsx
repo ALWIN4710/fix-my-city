@@ -16,6 +16,7 @@ import {
   COIMBATORE_AREAS,
   findNearbyDuplicates,
   findNearestCoimbatoreArea,
+  isNativeApp,
 } from '../lib/utils';
 import { uploadEvidenceFile, uploadEvidenceVideo } from '../lib/validation';
 import {
@@ -50,6 +51,8 @@ export const ComplaintForm: React.FC = () => {
   const [aiResult, setAiResult] = useState<AiImageAnalysisResult | null>(null);
   const [gpsStatus, setGpsStatus] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const nativeApp = isNativeApp();
 
   const nearbyDuplicates = useMemo(
     () => findNearbyDuplicates(complaints, latitude, longitude, category),
@@ -320,20 +323,22 @@ export const ComplaintForm: React.FC = () => {
           {/* Photo & Video Evidence */}
           <div className="rounded-xl border border-line bg-surface-2/70 p-4 space-y-3">
             <label className="block text-xs font-semibold uppercase tracking-wide text-ink">
-              {t.report.photoEvidence} &amp; Video
+              {nativeApp ? t.report.photoEvidence : t.report.photoEvidenceUpload} &amp; Video
             </label>
             <div className="flex flex-wrap items-center gap-2.5">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-primary/40 bg-primary-soft px-4 py-2.5 text-xs font-semibold text-ink hover:opacity-90">
-                <Camera className="h-4 w-4 text-primary" />
-                <span>Click Photo (Camera)</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  capture="environment"
-                  onChange={(e) => void handleImageUpload(e)}
-                  className="hidden"
-                />
-              </label>
+              {nativeApp && (
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-primary/40 bg-primary-soft px-4 py-2.5 text-xs font-semibold text-ink hover:opacity-90">
+                  <Camera className="h-4 w-4 text-primary" />
+                  <span>Click Photo (Camera)</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    onChange={(e) => void handleImageUpload(e)}
+                    className="hidden"
+                  />
+                </label>
+              )}
 
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-2">
                 <Camera className="h-4 w-4 text-ink-2" />
@@ -346,18 +351,20 @@ export const ComplaintForm: React.FC = () => {
                 />
               </label>
 
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-tertiary/40 bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-2">
-                <Video className="h-4 w-4 text-tertiary" />
-                <span>{uploadingVideo ? 'Uploading video...' : 'Record Video (Camera)'}</span>
-                <input
-                  type="file"
-                  accept="video/*"
-                  capture="environment"
-                  disabled={uploadingVideo}
-                  onChange={(e) => void handleVideoUpload(e)}
-                  className="hidden"
-                />
-              </label>
+              {nativeApp && (
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-tertiary/40 bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-2">
+                  <Video className="h-4 w-4 text-tertiary" />
+                  <span>{uploadingVideo ? 'Uploading video...' : 'Record Video (Camera)'}</span>
+                  <input
+                    type="file"
+                    accept="video/*"
+                    capture="environment"
+                    disabled={uploadingVideo}
+                    onChange={(e) => void handleVideoUpload(e)}
+                    className="hidden"
+                  />
+                </label>
+              )}
 
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-2">
                 <Video className="h-4 w-4 text-ink-2" />

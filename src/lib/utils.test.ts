@@ -5,6 +5,7 @@ import {
   findNearbyDuplicates,
   findNearestCoimbatoreArea,
   generateComplaintCode,
+  isNativeApp,
 } from './utils';
 
 const TEST_COMPLAINTS: Complaint[] = [
@@ -69,5 +70,28 @@ describe('FIX MY CITY core utilities', () => {
       'streetlight'
     );
     expect(differentCat).toHaveLength(0);
+  });
+
+  it('detects Capacitor native app vs website environment', () => {
+    expect(isNativeApp()).toBe(false);
+
+    const originalWindow = (globalThis as { window?: unknown }).window;
+    try {
+      (globalThis as { window?: unknown }).window = {
+        Capacitor: { isNativePlatform: () => false },
+      };
+      expect(isNativeApp()).toBe(false);
+
+      (globalThis as { window?: unknown }).window = {
+        Capacitor: { isNativePlatform: () => true },
+      };
+      expect(isNativeApp()).toBe(true);
+    } finally {
+      if (originalWindow === undefined) {
+        delete (globalThis as { window?: unknown }).window;
+      } else {
+        (globalThis as { window?: unknown }).window = originalWindow;
+      }
+    }
   });
 });

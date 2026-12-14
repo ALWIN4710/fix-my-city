@@ -65,6 +65,11 @@ export function validateEvidenceVideo(file: {
 
 async function uploadToComplaintBucket(file: File, folder: string, fallbackExt: string): Promise<string> {
   const supabase = requireSupabase();
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) {
+    throw new Error('Please sign in before uploading photo or video evidence.');
+  }
+
   const ext = file.name.split('.').pop()?.toLowerCase() || fallbackExt;
   const path = `${folder}/${Date.now()}-${Math.random().toString(16).slice(2, 8)}.${ext}`;
   const { error } = await supabase.storage
@@ -72,6 +77,11 @@ async function uploadToComplaintBucket(file: File, folder: string, fallbackExt: 
     .upload(path, file, { contentType: file.type, upsert: false });
 
   if (error) {
+    if (error.message.toLowerCase().includes('row-level security')) {
+      throw new Error(
+        `Storage upload failed: ${error.message}. Run supabase/migrations/009_fix_storage_rls.sql in your Supabase SQL Editor.`
+      );
+    }
     throw new Error(`Storage upload failed: ${error.message}`);
   }
 

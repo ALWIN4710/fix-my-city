@@ -114,6 +114,11 @@ export const ComplaintForm: React.FC = () => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    if (!user) {
+      setPhotoError('Please sign in first to upload photo evidence.');
+      setAuthModalOpen(true);
+      return;
+    }
     setPhotoError(null);
     setPhotoFile(file);
     setPhotoFileName(file.name);
@@ -130,6 +135,11 @@ export const ComplaintForm: React.FC = () => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    if (!user) {
+      setVideoError('Please sign in first to upload video evidence.');
+      setAuthModalOpen(true);
+      return;
+    }
     setVideoError(null);
     setUploadingVideo(true);
     try {

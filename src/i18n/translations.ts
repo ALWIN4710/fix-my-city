@@ -56,6 +56,7 @@ export interface Translations {
     contactPhone: string;
     contactEmail: string;
     photoEvidence: string;
+    photoEvidenceUpload: string;
     captureOrUpload: string;
     gpsLocation: string;
     detectGps: string;
@@ -217,6 +218,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       contactPhone: 'Contact Phone',
       contactEmail: 'Contact Email (Optional)',
       photoEvidence: 'Photo Evidence (Camera / Upload)',
+      photoEvidenceUpload: 'Photo Evidence (Upload)',
       captureOrUpload: 'Capture photo or upload image',
       gpsLocation: 'GPS & Location Detection',
       detectGps: 'Detect Current GPS',
@@ -378,6 +380,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       contactPhone: 'தொடர்பு எண்',
       contactEmail: 'மின்னஞ்சல் (விருப்பம்)',
       photoEvidence: 'புகைப்பட ஆதாரம் (கேமரா / பதிவேற்றம்)',
+      photoEvidenceUpload: 'புகைப்பட ஆதாரம் (பதிவேற்றம்)',
       captureOrUpload: 'புகைப்படம் எடுக்கவும் அல்லது பதிவேற்றவும்',
       gpsLocation: 'GPS & இருப்பிடக் கண்டறிதல்',
       detectGps: 'தற்போதைய GPS கண்டறி',

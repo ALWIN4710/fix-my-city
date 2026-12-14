@@ -133,3 +133,14 @@ export const STATUS_BADGE_CLASSES: Record<ComplaintStatus, string> = {
   duplicate: 'bg-surface-2 text-ink-2 border-line',
   reopened: 'bg-primary-soft text-primary border-primary/30',
 };
+
+/**
+ * Returns true only when running inside a Capacitor native shell (Android/iOS),
+ * and false in regular web browsers / PWAs.
+ */
+export function isNativeApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  return Boolean(
+    (window as Window & { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()
+  );
+}

@@ -17,6 +17,7 @@ import { buildComplaintsCsv, downloadCsvFile } from '../lib/reporting';
 import {
   findNearbyDuplicates,
   formatDateTime,
+  isNativeApp,
   SEVERITY_BADGE_CLASSES,
   STATUS_BADGE_CLASSES,
 } from '../lib/utils';
@@ -411,7 +412,13 @@ export const AdminDashboard: React.FC = () => {
 
                         <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-2">
                           <Camera className="h-3.5 w-3.5 text-emerald-600" />
-                          <span>{afterPhoto ? 'After Photo Ready' : 'Click / Upload After Photo'}</span>
+                          <span>
+                            {afterPhoto
+                              ? 'After Photo Ready'
+                              : isNativeApp()
+                                ? 'Click / Upload After Photo'
+                                : 'Upload After Photo'}
+                          </span>
                           <input
                             type="file"
                             accept="image/*"
